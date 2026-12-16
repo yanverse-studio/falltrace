@@ -40,6 +40,7 @@ var brake := 0.0
 var pedal := 0.0
 var lean := 0.0
 var spin := 0.0
+var rear_spin := 0.0
 var lift := 0.0
 var vz := 0.0
 var attitude := 0.0
@@ -139,6 +140,8 @@ func _event(kind: String, caption:='', amount:=0.) -> void:
 
 func _launch(push: float, kind: int) -> void:
 	airtime=.0001
+	frame.watts=.0
+	frame.delivery=.0
 	jump_kind=kind
 	vz=push
 	altitude=road.base_height(s,x,alternate)+lift
@@ -193,6 +196,10 @@ func _crash(msg: String, reset: float, penalty: float) -> void:
 	surge=0.
 	streak=0
 	v=0.
+	pedal=.0
+	frame.cadence=.0
+	frame.delivery=.0
+	frame.watts=.0
 	airtime=0.
 	crash_timer=penalty
 	crash_length=penalty

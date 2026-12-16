@@ -354,7 +354,6 @@ def drivetrain(kind):
         if j%2==1:
             for k in range(8):
                 pt=h+rotate(X,k*TAU/8)@Y*(r-.005);o.rod('rubber',pt+X*.0024,pt+X*.00253,.0026,DARK,6)
-    o.rod('satin',a-X*.006,a+X*.003,.074,'202526',36);o.ring('bright',a,X,.07,.0035,AL,38,6)
     if kind==3:
         o.rod('bright',b-X*.006,b+X*.006,.032,AL,20)
         lines=[(a+Y*.074,b+Y*.032),(a-Y*.074,b-Y*.032)]
@@ -368,11 +367,28 @@ def drivetrain(kind):
         for i in range(0,36):
             p=mix(q0,q1,i/36.);o.rod('bright',p-X*.005,p+X*.004,.0049,AL,5)
     o.rod('satin',BB-X*.083,BB+X*.083,.026,GUN,18)
-    for sg in [-1,1]:
-        p=BB+X*.082*sg;n=(Y*.64+Z*.77)*sg;r=p+n*.17
-        o.tube('satin',[p,p+n*.03,r],[.023,.018,.012],DARK,12);bolt(o,p+X*sg*.023,sg*X,.009);o.rod('bright',r,r+X*.08*sg,.009,AL,8);o.box('satin',r+X*.081*sg,(.103,.017,.094),'191d20')
-        for j in [-1,0,1]:o.box('bright',r+X*(.081*sg+.037*j)+Y*.009,(.006,.003,.09),GUN)
     return o
+
+def cranks():
+    # BB-local. +X is the drive side, in the 12 o'clock position at phase zero.
+    # The two platform bearings are separate, so the soles need not rotate with the arms.
+    o=Model();a=X*.057
+    o.rod('satin',a-X*.006,a+X*.003,.074,'202526',36);o.ring('bright',a,X,.07,.0035,AL,38,6)
+    for j in range(4):
+        p=a+X*.003+rotate(X,j*TAU/4+.52)@Y*.049
+        bolt(o,p,X,.005)
+    for sg in [-1,1]:
+        p=X*.082*sg;n=Y*sg;r=p+n*.17
+        o.tube('satin',[p,p+n*.03,r],[.023,.018,.012],DARK,12)
+        bolt(o,p+X*sg*.023,sg*X,.009)
+        o.rod('bright',r,r+X*.08*sg,.009,AL,8)
+        o.beam('bright',p+X*sg*.017+n*.04,p+X*sg*.013+n*.127,.0025,.006,STEEL,X)
+    lib.add('crank',o)
+    o=Model()
+    o.box('satin',N,(.105,.017,.098),'191d20')
+    for j in [-1,0,1]:o.box('bright',X*(.037*j)+Y*.009,(.006,.003,.09),GUN)
+    for k in [-1,1]:o.box('bright',Z*(.049*k),(.096,.008,.002),GOLD)
+    lib.add('pedal',o)
 
 def coil(o,start,end,kind):
     n=unit(end-start);l=np.linalg.norm(end-start);B=basis(n);o.rod('bright',start,end,.016,AL,18)
@@ -498,7 +514,7 @@ def casting():
     o=Model();o.box('satin',N,(.103,.062,.276));lib.add('shoe',o)
 
 if __name__=='__main__':
-    casting();decals();stickers();mitts();lib.add('shadow',ghost());lib.extras={'rigs':[]}
+    casting();decals();stickers();mitts();cranks();lib.add('shadow',ghost());lib.extras={'rigs':[]}
     for j,s in enumerate(SPECS):
         R_AX=v([0,s['rear']*.001,[.642,.616,.668,.548,.629,.694][j]])
         F_AX=v([0,s['radius']*.001,R_AX[2]-s['base']*.001])

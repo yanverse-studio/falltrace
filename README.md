@@ -8,13 +8,13 @@
 
 | 不用装引擎，选对应系统直接下载 | 包内启动文件 |
 | :--- | :--- |
-| [Windows · x64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.0/Falltrace-0.3.0-Windows-x64.zip) | 解压整个目录，打开 `Falltrace.exe` |
-| [macOS · Apple 芯片](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.0/Falltrace-0.3.0-macOS-arm64.zip) | 解压，打开 `Falltrace.app`，注意下方签名说明 |
-| [Linux · x86_64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.0/Falltrace-0.3.0-Linux-x64.zip) | 在解压目录运行 `chmod +x Falltrace.x86_64 && ./Falltrace.x86_64` |
+| [Windows · x64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.1/Falltrace-0.3.1-Windows-x64.zip) | 解压整个目录，打开 `Falltrace.exe` |
+| [macOS · Apple 芯片](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.1/Falltrace-0.3.1-macOS-arm64.zip) | 解压，打开 `Falltrace.app`，注意下方签名说明 |
+| [Linux · x86_64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.1/Falltrace-0.3.1-Linux-x64.zip) | 在解压目录运行 `chmod +x Falltrace.x86_64 && ./Falltrace.x86_64` |
 
-[发行说明与 SHA-256](https://github.com/yanverse-studio/falltrace/releases/latest) · [Godot 完整工程](https://github.com/yanverse-studio/falltrace/archive/refs/tags/v0.3.0.zip) · [MIT 许可](LICENSE)
+[发行说明与 SHA-256](https://github.com/yanverse-studio/falltrace/releases/latest) · [Godot 完整工程](https://github.com/yanverse-studio/falltrace/archive/refs/tags/v0.3.1.zip) · [MIT 许可](LICENSE)
 
-**0.3.0 是桌面试玩版。** 不需要账号或联网，不是手机安装包。Windows 和 Linux 请保留同目录的 `Falltrace.pck`。Mac 版为本地临时签名，未做 Apple 公证；Windows 版未做商业签名。若系统拦截，请不要关闭安全防护，改用下面的源码方式运行。开发和图形验证平台为 Apple Silicon；Windows、Linux 跨平台导出，已检查文件、载入关卡资源，未在目标系统实机测试。
+**0.3.1 是桌面试玩版。** 不需要账号或联网，不是手机安装包。Windows 和 Linux 请保留同目录的 `Falltrace.pck`。Mac 版为本地临时签名，未做 Apple 公证；Windows 版未做商业签名。若系统拦截，请不要关闭安全防护，改用下面的源码方式运行。开发和图形验证平台为 Apple Silicon；Windows、Linux 跨平台导出，已检查文件、载入关卡资源，未在目标系统实机测试。
 
 ## 先玩一局
 
@@ -22,6 +22,7 @@
 - **P 切换模式**：默认六人竞速，另有六人入门、六人精英和单人计时。六人赛为本机玩家与 5 名实时模拟的电脑骑手，**没有联网多人**。手柄在起点按 R3 切换模式，按 View 选赛道。
 - **T 选赛道**：左右方向键换赛区，上下或数字键 1–8 选赛道，回车确认后回到起点。也可点击赛区和赛道名，再点「选择这条赛道」。每条主线长 2.40 km，5 段计时，31 个荧光门、11 个跳台、2 条断桥捷径。各条有独立的路线、坡度、过弯和障碍布局；分段点与部分桥梁、事件里程共用。
 - **G 选车**：V 在整车与第一人称间切换，1–6 换车，鼠标拖动旋转，回车确认。C 换天气。F 全屏。
+- **H 开关仪表**：默认开启。左上是计时和相邻名次，前 / 后表示对手领先 / 落后你的赛道米数。顶部是赛道进度，右侧是积分、路线和附近对手。左下看速度、路面和坡度，右下看踏频、模拟功率、挡位和动能。要精简教学提示，可在设置里关闭「骑行提示」，保留仪表和险情预警。
 
 | 赛区 | 建议第一条 | 骑行特点 |
 |:---|:---|:---|
@@ -41,6 +42,8 @@
 | [![穿过冰川](docs/media/frostline.webp)](docs/media/frostline.mp4) | [![日落下的岩拱](docs/media/mesa.webp)](docs/media/mesa.mp4) |
 
 ## 跟车、超车与飞跃
+
+**0.3.1 传动与仪表**：六辆车的曲柄、脚踏和鞋底现在使用同一组转轴，前踩时从最高点向车头运动，在前侧下压，左右脚相差半圈。前后轮分别按各自轮速转动。松开 W 后车轮仍能滑行，踏频会逐渐降到零。青色短条显示有效踩踏力度，RPM 是曲柄每分钟转数，W 是游戏按模拟扭矩与角速度估算并平滑的踩踏功率，不包括下坡重力、电机助力和破风加速。它不是现实功率计的读数。
 
 五名对手使用与你相同的 120 Hz 车辆动力学。会根据车速、路面和邻车选择走线、刹车、压坡、超车和分岔，不会靠传送追上玩家。骑手之间会避让和软接触；不是自由碰撞或多刚体模拟。左上角显示名次与距头名的距离。终点榜单按你冲线的一刻结算：已到终点的人显示用时，尚未冲线的人显示剩余米数。S / A / B / C 是独立的计时评定。
 
@@ -87,6 +90,7 @@ godot --path game
 复现测试和导出（下例使用 POSIX shell；导出需安装对应版本的官方模板）：
 
 ```sh
+godot --headless --path game --script "$PWD/verification/pedals.gd"
 godot --headless --path game --script "$PWD/verification/ride.gd" -- full
 godot --headless --path game --script "$PWD/verification/race.gd"
 mkdir -p build

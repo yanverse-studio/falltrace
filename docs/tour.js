@@ -7,7 +7,9 @@ const districts = [
   ['mesa', '落日石门', '446', '#ffac67']
 ];
 const buttons = [...document.querySelectorAll('.regions button')];
-const preview = $('video');
+const preview = $('.world video');
+const replay = $('#replay');
+const onboard = $('#replay video');
 const pause = $('#pause');
 let motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
 let atTop = true;
@@ -20,8 +22,8 @@ function displayState(){
   pause.querySelector('path').setAttribute('d',paused ? 'M6 4v16l14-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
 }
 function updateMovie(){
-  if(!atTop || !motion){preview.pause();displayState();return;}
-  if(!preview.hasAttribute('src')) preview.src = `media/${selected}.mp4`;
+  if(!atTop || !motion || replay.open){preview.pause();displayState();return;}
+  if(!preview.hasAttribute('src')) preview.src = `media/${selected}.mp4?v=031`;
   preview.play().catch(displayState);
 }
 function select(index){
@@ -49,6 +51,19 @@ buttons.forEach((b,k)=>{
   });
 });
 pause.addEventListener('click',()=>{motion=preview.paused;updateMovie()});
+// The decorative hero may crop on narrow screens; this player always shows
+// the full 16:9 frame, including all four corners of the in-game display.
+$('#watch').addEventListener('click',()=>{
+  preview.pause();
+  $('#replay-name').textContent=$('#name').textContent+'  /  实机预览';
+  replay.showModal();
+  onboard.src=`media/${selected}.mp4?v=031`;
+  onboard.play().catch(()=>{ /* Native controls are available for manual play. */ });
+});
+replay.addEventListener('close',()=>{
+  onboard.pause();onboard.removeAttribute('src');onboard.load();
+  updateMovie();
+});
 select(1);
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{atTop=entries[0].isIntersecting;updateMovie()}).observe($('.world'));
 $('#share').addEventListener('click',async e=>{

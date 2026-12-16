@@ -3,6 +3,10 @@
 extends RefCounted
 const Trail = preload('res://game/trail.gd')
 const RIDER_KG := 75.
+const PEAK_TORQUE_NM := 56.
+# Local to the bottom bracket, right spindle at the top of its stroke.
+const SPINDLE := Vector3(.162,.17,0.)
+const ANKLE := Vector3(0.,.083,.029)
 var base: float
 var mass: float
 var rolling_mass: float
@@ -48,8 +52,19 @@ var drift_cool := .0
 var gear := 0
 var ring_rate := .0
 var delivery := 0.
+var watts := 0.
 var wind_force := .0
 
+# The bike faces -Z. Positive cadence turns about -X: top -> front -> bottom.
+# Mirror the entire spindle vector, not the sense of rotation of the left leg.
+static func crank_basis(phase: float) -> Basis:
+	return Basis(Vector3.RIGHT,-phase)
+
+static func pedal_pose(turn: Basis,side: float,rpm: float) -> Transform3D:
+	var pin:=turn*SPINDLE*side
+	# The bearing lets the platform stay level with only a small ankle flex.
+	var flex:=-.11*pin.z/SPINDLE.y*clampf(rpm/80.,0.,1.)
+	return Transform3D(Basis(Vector3.RIGHT,flex),pin)
 
 func _init(spec: Dictionary, speed: float) -> void:
 	base=spec.base*.001
@@ -104,6 +119,7 @@ func _wheels(dt: float,r,ground: bool) -> void:
 	crank=fmod(crank+cadence*dt*TAU/60.,TAU)
 	ring_rate=clampf(wheel_rear/(.001*float(spec.rear)*65.),0.,1.38)
 	r.spin+=maxf(0.,wheel_front)*dt
+	r.rear_spin+=maxf(0.,wheel_rear)*dt
 
 func powertrain(dt: float,r,grip: float,sine: float,airborne: bool) -> void:
 	var spec: Dictionary=r.spec
@@ -140,6 +156,10 @@ func powertrain(dt: float,r,grip: float,sine: float,airborne: bool) -> void:
 	if not airborne:
 		var cadence_limit:=1.-.47*smoothstep(24.,33.,speed)
 		var pulse:=1.-.088*cos(2.*crank)*running
+		# Simulated crank input, not total wheel propulsion. Exclude gravity,
+		# motor, arcade multiplication and boost. Damp the two peaks per turn.
+		var torque:=PEAK_TORQUE_NM*delivery*cadence_limit*pulse
+		watts=lerpf(watts,torque*cadence*TAU/60.,1.-exp(-dt*6.)) if delivery>0. and cadence>0. else .0
 		# Arcade pedal torque is boosted, but *only* when a crank is actually driven.
 		thrust=delivery*((148.+482.*exp(-speed*.155)+244.*(1.-smoothstep(1.,10.,speed)))*float(spec.drive)*cadence_limit*pulse+assist)
 		var scrub:float=(absf(r.lateral)*.127+.58*slip+.43*absf(r.lean*r.steer))*running
@@ -147,6 +167,7 @@ func powertrain(dt: float,r,grip: float,sine: float,airborne: bool) -> void:
 		if r.road.snow:ford*=.14
 		ground_loss=roll+mass*(braking+scrub+ford)
 	else:
+		watts=.0
 		# Velocity is projected along the nominal slope while flying. Vertical gravity
 		# is integrated separately against the actual ground under the trajectory.
 		gravity=0.

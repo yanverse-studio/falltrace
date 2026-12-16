@@ -1,9 +1,10 @@
-FALLTRACE 0.3.0  ·  离线物理与赛况回归
+FALLTRACE 0.3.1  ·  离线物理与赛况回归
 Godot 4.8 stable  ·  Apple Silicon  ·  120 Hz 固定步长
 
 验证 32 条路线，6 种车，3 种天气，2 档转向辅助，共 1,152 次单人完整试骑。
 另有 32 条路线 × 3 档对手强度，共 96 场六人比赛；各场使用轮换的车辆和天气。
-合计 10,182 次断言，0 失败。按赛区分别运行，通用的编队测试计入各次运行。
+另外逐车检查整圈踩踏方向、双脚相位、鞋底与曲柄对齐、远近景、影子、独立轮速和停踏状态。
+合计 13,830 次断言，0 失败。按赛区分别运行，通用的编队测试计入各次运行。
 
 试骑会主动走线、变速、跳跃和选择岔路。完赛可包含跌落后恢复，不等于无碰撞。
 比赛结束以玩家过线时为准。方括号里为 5 位本机对手此时的赛道里程（米）。
@@ -18,6 +19,9 @@ godot --headless --path game --import
 godot --headless --path game --script "$PWD/verification/ride.gd" -- district N full
 godot --headless --path game --script "$PWD/verification/race.gd" -- district N
 
+godot --headless --path game --script "$PWD/verification/pedals.gd"
+
+PEDAL TEST: 6 rigs | 3648 assertions | 0 failures
 ROUTE TEST: 288 complete runs | 2466 assertions | 0 failures
 GROUP TEST: 24 complete races | 151 assertions | 0 failures
 ROUTE TEST: 288 complete runs | 2368 assertions | 0 failures

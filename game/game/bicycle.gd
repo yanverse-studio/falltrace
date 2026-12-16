@@ -3,6 +3,7 @@
 extends Node3D
 const Archive=preload('res://game/archive.gd')
 const Forest=preload('res://game/forest.gd')
+const Chassis=preload('res://game/chassis.gd')
 static var SPECS: Array = JSON.parse_string(FileAccess.get_file_as_string('res://game/bikes.json'))
 var pack := Archive.new()
 var enamel: StandardMaterial3D
@@ -128,6 +129,12 @@ func select(id: int) -> void:
 	needle=null
 	for piece in ['frame','bar','crown','cable','fork']:
 		_piece(showroom,piece+tag,Vector3.ZERO)
+	var bb:=xyz(rig.bb)
+	var rest_turn:=Chassis.crank_basis(-.881)
+	_piece(showroom,'crank',bb).basis=rest_turn
+	for side in [-1.,1.]:
+		var pose_at_rest:=Chassis.pedal_pose(rest_turn,side,0.)
+		_piece(showroom,'pedal',bb+pose_at_rest.origin).basis=pose_at_rest.basis
 	contact(.0,Vector2(1.56,3.14),.42)
 	for loc in [front,rear]:
 		var wheel:=_piece(showroom,'wheel'+tag,loc)

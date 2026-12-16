@@ -61,8 +61,14 @@ def racer(which):
     for sg in (-1,1):
         x=X*sg
         start=hip+x*.104
-        shoe=bb+x*.162+(Y*.64+Z*.77)*sg*.17+Y*.063+Z*.026
-        knee=Y*(.731+sg*.1)+x*.175-Z*(.081-sg*.047)
+        # Bind left/right at the same bone lengths. Runtime IK steers each knee
+        # slightly outward and forward, never behind the hip on the return stroke.
+        shoe=bb+x*.162+Y*(.17*sg+.083)+Z*.029
+        upper,lower=(.404,.402) if which==2 else (.436,.428)
+        axis=unit(shoe-start);d=np.linalg.norm(shoe-start)
+        along=(upper**2-lower**2+d*d)/(2*d)
+        outward=x*.21-Z
+        knee=start+axis*along+unit(outward-axis*np.dot(outward,axis))*m.sqrt(upper**2-along**2)
         body=o;tag=str(which)+'_'+str(sg);o=Model()
         o.tube(cl,[start,start*.74+knee*.26,mix(start,knee,.58),mix(start,knee,.77),knee],[(.099,.107),(.115,.126),(.094,.098),(.091,.102),(.079,.085)],blk,28,True,(6,9),Y)
         thigh=o;o=Model()
@@ -76,6 +82,12 @@ def racer(which):
         for j in range(4):o.rod(cl,shoe+Y*.033-Z*(j*.02+.047)-X*.04,shoe+Y*.031-Z*(j*.02+.051)+X*.04,.004,bk,8)
         o.bulb(pa,shoe+Z*.11-Y*.009,(.05,.027,.025),ice,s=18,h=12)
         lib.add('thigh'+tag,thigh);lib.add('shin'+tag,shin);lib.add('shoe'+tag,o)
+        # Low detail poses use the same pivots so a change of LOD cannot freeze a stroke.
+        for name,p1,p2,r1,r2 in [('thigh',start,knee,.105,.084),('shin',knee,shoe,.086,.048)]:
+            simple=Model();simple.rod(veil,p1,p2,r1,navy,6,r2)
+            lib.add('far_'+name+tag,simple)
+        simple=Model();simple.box(veil,shoe-Y*.025-Z*.024,(.124,.104,.26),bk)
+        lib.add('far_shoe'+tag,simple)
         lib.extras['limbs'][tag]=[v(a).tolist() for a in (start,knee,shoe)]
         o=body
         # Bent arms flare out into the grips.
@@ -97,8 +109,6 @@ def racer(which):
     # Simplified rider and bike for the distant field. Crease edges survive at 40 pixels.
     o=Model()
     for ax in [v(rig['front']),v(rig['rear'])]:
-        o.ring(veil,ax,X,ax[1]-.032,.041,bk,20,4)
-        for j in range(6):o.rod(veil,ax,ax+rotate(X,j*TAU/6)@Y*ax[1],.01,blk,3,caps=False)
         o.rod(ac,ax,bb,.046,WHITE,6)
     o.rod(ac,v(rig['front']),bar,.044,WHITE,6)
     o.rod(ac,bar-Y*.18,bb,.072,WHITE,6);o.rod(ac,hip,bb,.043,WHITE,6)
@@ -107,10 +117,13 @@ def racer(which):
     o.bulb(veil,hip,(.186,.169,.17),blk,s=9,h=6)
     o.bulb(ac,centre,.159,WHITE,s=10,h=7);o.bulb(veil,centre-Z*.049,.141,blk,s=9,h=7)
     for d in [-1,1]:
-        x=d*X;o.tube(veil,[hip+x*.1,Y*.65+x*.17-Z*.087,bb+x*.16+Z*.15*d],[.116,.089,.066],navy,6)
+        x=d*X
         o.tube(ac,[shoulder+x*.144,Y*1.142+x*.40,bar+x*.36],[.103,.067,.051],WHITE,6)
     o.bulb(veil,pack,(.15,.24,.09),gun,basis0,10,7);decal(o,pack+back*.099,X*.18,a*.16,6,which)
     lib.add('pack'+str(which),o)
 lib.extras={'top':[],'limbs':{}}
+wheel=Model();wheel.ring(veil,N,X,.907,.098,bk,20,4)
+for j in range(6):wheel.rod(veil,N,rotate(X,j*TAU/6)@Y*.91,.024,blk,3,caps=False)
+lib.add('far_rim',wheel)
 for k in range(6):racer(k)
 lib.save('team',compressed=True)

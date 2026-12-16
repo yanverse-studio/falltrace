@@ -485,6 +485,70 @@ func countdown() -> void:
 		slant(516,953,878,68,color(INK,.81));center(tips,960,986,24,WHITE,strong)
 	right('按 A 出发' if pad else '回车直接出发',1854,70,24,WHITE,strong,true)
 
+static func distance_label(meters:float) -> String:
+	return '%.1f m'%absf(meters) if absf(meters)<10. else '%d m'%roundi(absf(meters))
+
+func race_tower() -> void:
+	# A sliding window on the live classification. Gaps refer to the player's
+	# course station, so adjacent lines stay comparable on a split route.
+	var order:Array=g.contest.standings()
+	var first:=clampi(order.find(r)-1,0,order.size()-3)
+	for row in range(3):
+		var i:=first+row
+		var rider:Heat=order[i]
+		var me:=rider==r
+		var y:=274.+row*37.
+		var x:=63.-row*3.
+		var text:=INK if me else WHITE
+		slant(x,y-18.,242.,35.,LIM if me else color(INK,.72),.08)
+		center('%02d'%(i+1),x+25.,y-1.,26,text,FAST)
+		slant(x+47,y-11,6.,22.,INK if me else Color(rider.spec.paint),.08)
+		label('你' if me else League.NAMES[rider.bike_id],x+66.,y-1.,21,text,strong)
+		if me:
+			right(r.spec.code,x+228.,y-1.,22,text,BOLD)
+		elif rider.done:
+			right('已冲线',x+228.,y-1.,19,TEAL,strong)
+		else:
+			var d:=rider.s-r.s
+			label('前' if d>0. else '后',x+136.,y-1.,17,MUTE,strong)
+			right(distance_label(d),x+228.,y-1.,24,text,BOLD)
+
+func drive_panel() -> void:
+	var ch:=r.frame
+	slant(1484.,819.,353.,93.,color(INK,.77),.11)
+	for i in range(3):
+		var x:=1509.+i*129.
+		var single:=r.bike_id==3 and i==2
+		label(['踏频','功率','挡位'][i],x,839.,18,MUTE,strong)
+		if i<2:
+			var value:=roundi(ch.cadence if i==0 else ch.watts)
+			label(str(value),x-5.,875.,46,WHITE,FAST)
+			label('RPM' if i==0 else 'W',x+67.,882.,22,TEAL,BOLD)
+			line(x+114.,837.,x+109.,885.,color(MUTE,.38),1.5)
+		elif single:
+			label('单速',x-4.,879.,23,WHITE,strong)
+		else:
+			label('%02d'%(ch.gear+1),x-4.,875.,46,WHITE,FAST)
+	# Actual applied effort, not raw input: cuts out when braking and airborne.
+	for k in range(20):
+		slant(1499.+k*16.25,900.,13.,6.,TEAL if ch.delivery*20.>k else color(WHITE,.24))
+	var q:=r.flow
+	var hot:=r.surge>0.
+	var tc:=LIM if q>=50. or hot else WHITE
+	glyph('lightning',1506,962,tc,1.16)
+	label('破风' if hot else '动能',1531,961,25,tc,strong,0,true)
+	right('%.1f s'%r.surge if hot else '%d'%roundi(q),1842,953,56,tc,FAST,true)
+	for i in range(2):
+		var xx:=1488.+i*181.
+		var f:=clampf((r.surge/2.44 if hot else q/100.)*2.-i,.0,1.)
+		slant(xx,997.,169.,13.,color(WHITE,.31))
+		if f>.003:slant(xx,997.,169.*f,13.,tc)
+	if q>=50. and not hot:
+		keycap('X' if pad else 'SHIFT',1609,962,66,22,LIM,true)
+		label('可破风',1684,962,19,LIM,strong,0,true)
+	elif not hot and scheme.hint and r.s<475.:
+		right('穿过荧光门积攒动能',1840.,1039.,18,WHITE,body,true)
+
 func dashboard() -> void:
 	# Limited guard rails: no UI crosses the rider's vanishing point.
 	var heading:=r.road.elapsed_sector(r.s)
@@ -499,11 +563,12 @@ func dashboard() -> void:
 		label('%d'%place,81,201,55,hue,FAST)
 		label('/ 6',120,207,29,WHITE,BOLD)
 		label('名次',159,208,19,MUTE,strong)
-		var meta: String='领骑中' if place==1 else '距头名  %d m'%ceili(g.contest.leader_gap)
+		var meta: String='领骑中' if place==1 else '距头名  '+distance_label(g.contest.leader_gap)
 		if r.draft>.2:meta='跟车蓄能'
 		slant(226,187,176.,46,color(INK,.84))
 		center(meta,318,209,20,TEAL if r.draft>.2 else WHITE,strong)
 		if r.draft>.12:slant(225,231,170*r.draft,4,TEAL)
+		if g.stage_timer<=0.:race_tower()
 		# Shoulder checks live at the very edge of the lens, outside the trail sightline.
 		if g.contest.nearest<3.4 and absf(g.contest.nearest_x)>.80:
 			var flank:=int(signf(g.contest.nearest_x))
@@ -519,7 +584,9 @@ func dashboard() -> void:
 	var x:=690.
 	var p:=r.s/2400.
 	shade(960,0.,935.,261.,.45)
-	center('%.2f  /  2.40 KM'%(r.s/1000.),960.,46.,26,WHITE,BOLD,true)
+	label(r.road.info.name,x+1.,46.,23,WHITE,strong,0,true)
+	center('%.2f  /  2.40 KM'%(r.s/1000.),960.,45.,27,WHITE,BOLD,true)
+	right('%d%%'%floori(p*100.),1233.,44.,32,LIM,FAST,true)
 	for i in range(5):
 		var x0:=x+i*110.
 		var f:=clampf(p*5.-i,.0,1.)
@@ -549,12 +616,13 @@ func dashboard() -> void:
 		var on:=kph>=float(i)*5.26
 		var h:=13.+i*.21
 		slant(62.+i*12.3,1000.-h,9.3,h,((ORANGE if kph>104 else LIM) if on else color(WHITE,.39)),.23)
-	var status:='踩踏' if r.pedal>.1 else '滑行'
+	var status:='踩踏' if r.frame.delivery>.1 else '滑行'
 	if r.stance>.41:status='低趴' if r.low_pose else '压车'
 	if r.brake>.2:status='制动'
 	if r.rear_brake>.22:status='后刹'
 	if r.frame.slip>.41:status='控滑' if absf(r.frame.tail)>.042 else '打滑'
 	if r.airtime>0.:status='腾空'
+	if r.crash_timer>0.:status='摔车'
 	var slippery:=maxf(r.brake,r.rear_brake)>.22 or r.frame.slip>.29
 	label(status,66.,1032,19,ORANGE if slippery else WHITE,strong,0,true)
 	var terrain:='湿木' if r.deck and r.wet>.5 else ('木板' if r.deck else ('泥地' if r.wet>.53 else '砂石'))
@@ -570,23 +638,8 @@ func dashboard() -> void:
 		line(207.,1027.,226.,1036.,MUTE,2.)
 		line(207.,1036.,226.,1036.,MUTE,2.)
 		label('%d%%'%roundi(-r.actual_grade*100.),238,1030,23,WHITE,BOLD,0,true)
-	var q:=r.flow
-	var hot:=r.surge>0.
-	var tc:=LIM if q>=50. or hot else WHITE
-	shade(1810.,986.,804.,461.,.84)
-	glyph('lightning',1577,972,tc,1.1)
-	label('破风' if hot else '动能',1601,972,24,tc,strong,0,true)
-	right('%.1f s'%r.surge if hot else '%d'%roundi(q),1843,960,54,tc,FAST,true)
-	for i in range(2):
-		var xx:=1561.+i*146.
-		var f:=clampf((r.surge/2.44 if hot else q/100.)*2.-i,.0,1.)
-		slant(xx,999.,137.,12.,color(WHITE,.31))
-		if f>.003:slant(xx,999.,137.*f,12.,tc)
-	if q>=50. and not hot:
-		keycap('X' if pad else 'SHIFT',1574,911,68,22,LIM,true)
-		label('可破风',1653,910,21,LIM,strong,0,true)
-	elif not hot and scheme.hint and r.s<475.:
-		right('穿过荧光门积攒动能',1840.,1039.,18,WHITE,body,true)
+	shade(1770.,970.,960.,576.,.84)
+	drive_panel()
 
 func navigation_map() -> void:
 	var x:=1763.
@@ -667,25 +720,27 @@ func alert_panel() -> void:
 		center(g.msg,960,449,43,ORANGE,heavy,true)
 		center('重新上车    %.1f s'%r.crash_timer,960,527,29,WHITE,strong,true)
 		return
-	if g.msg_timer>0. and g.msg_type not in ['crash','status'] and scheme.hud:
+	if not scheme.hud:return
+	if g.msg_timer>0. and g.msg_type not in ['crash','status']:
 		var ink:=ORANGE if g.msg_type=='miss' else LIM
 		var c:String=g.msg
 		if g.msg_type=='scored':c+='   +%d'%int(g.event_power)
 		var t:=minf(1.,g.msg_timer*5.)
 		shade(960,252.,628.,166.,.42*t)
 		center(c,960,249-(1.-t)*16.,30,color(ink,t),strong,true)
-	if g.stage_timer>0. and scheme.hud:
+	if g.stage_timer>0.:
 		var i:int=g.last_split
 		var x:=57.
 		slant(x,265,370,104,PANEL)
 		slant(x,265,7,104,LIM)
-		label('0%d   %s'%( [i+1,g.course.area.sectors[i]] ),x+37,293,23,LIM,strong)
+		label('0%d   %s'%( [i,g.course.area.sectors[i-1]] ),x+37,293,23,LIM,strong)
 		var lap:=float(r.split_times[i-1])-(float(r.split_times[i-2]) if i>1 else 0.)
 		label(stamp(lap),x+29.,338.,34,WHITE,BOLD)
 		if g.best_splits.size()>i-1:
 			var delta:=float(r.split_times[i-1])-float(g.best_splits[i-1])
 			right(diff(delta),x+328.,339.,29,TEAL if delta<0. else ORANGE,BOLD)
 	if r.alternate:
+		if not scheme.hint:return
 		if r.fork_id<r.forks.size() and r.s<float(r.forks[r.fork_id][0])+float(r.forks[r.fork_id][4]):
 			tip('飞跃线    /    车头居中，保持 50 km/h 以上',LIM)
 		else:tip('飞跃线    /    保持居中',LIM)
@@ -698,11 +753,11 @@ func alert_panel() -> void:
 			shade(960.,169.,922.,235.,.67)
 			center(('左侧飞跃线' if left else '右侧飞跃线')+'     /    %d m'%ceili(dist),960,158,33,LIM,heavy,true)
 			arrow(744 if left else 1176,159,-1 if left else 1,LIM,17,6.)
-			tip('瞄准绿色箭头走捷径，留在另一侧走主桥',LIM)
+			if scheme.hint:tip('瞄准绿色箭头走捷径，留在另一侧走主桥',LIM)
 			return
-	if scheme.hud and road_hints():return
+	if road_hints():return
+	if not scheme.hint:return
 	if g.msg_timer>0. and g.msg_type=='status':tip(g.msg);return
-	if not scheme.hint or not scheme.hud:return
 	if g.course.exposure(r.s)*r.x>0. and r.margin<.88:
 		tip('左侧悬崖    /    向右收线' if r.x<0. else '右侧悬崖    /    向左收线',ORANGE)
 	elif g.course.zone==1 and r.s>41. and r.s<76.:
