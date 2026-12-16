@@ -1,0 +1,60 @@
+坠速 · FALLTRACE — 四境速降 / Asset credits
+
+Godot Engine 4.8 — MIT. Engine license and dependency notices: Godot-MIT.txt, Godot-third-party.txt
+Barlow Condensed Bold / Black Italic, The Barlow Project Authors — SIL Open Font License 1.1, see Barlow-OFL.txt
+https://github.com/google/fonts/tree/main/ofl/barlowcondensed
+Trail SC — UI glyph subset of Noto Sans SC, renamed and subset using fontTools for this game.
+Copyright 2014-2021 Adobe (http://www.adobe.com/). SIL Open Font License 1.1, see TrailSC-OFL.txt.
+https://github.com/google/fonts/tree/main/ofl/notosanssc
+游戏不分发 macOS 系统字体文件。
+
+以下为美术制作使用的摄影底图、纹理和植物素材。Poly Haven / Creative Commons Zero (CC0 1.0)。
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+原图经裁切、调色、重组、叠加或烘焙后，用于远山天空、地面、木构、岩面、树皮和植被图集。
+
+Alps Field — Andreas Mischok
+https://polyhaven.com/a/alps_field
+
+Pizzo Pernice — Andreas Mischok
+https://polyhaven.com/a/pizzo_pernice
+
+Sunset in the Chalk Quarry — Sergej Majboroda
+https://polyhaven.com/a/sunset_in_the_chalk_quarry
+
+Fir Tree 01 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fir_tree_01
+
+Fern 02 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/fern_02
+
+Grass Medium 01 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/grass_medium_01
+
+Pine Bark — Dimitrios Savva
+https://polyhaven.com/a/pine_bark
+
+Forest Ground 04 — Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/forest_ground_04
+
+Leaf Scattered Gravel — Dimitrios Savva
+https://polyhaven.com/a/leaf_scattered_gravel
+
+Rocky Trail — Amal Kumar
+https://polyhaven.com/a/rocky_trail
+
+Rocky Trail 02 — Amal Kumar
+https://polyhaven.com/a/rocky_trail_02
+
+Weathered Brown Planks — Dimitrios Savva, Rico Cilliers
+https://polyhaven.com/a/weathered_brown_planks
+
+Mossy Rock — Rob Tuytel
+https://polyhaven.com/a/mossy_rock
+
+Rock Face 03 — Dario Barresi, Rico Cilliers
+https://polyhaven.com/a/rock_face_03
+
+关卡设计、六套车辆及第一人称装配、手套、路标、仪表、风袋、飞鸟和视觉识别为本项目制作。
+背景音乐 Timberline（主轨 + 破风层）、出发区音乐和轮胎、飞轮、刹车、控滑、落石、风雨、飞鸟振翅与涉水等音效，均以数字信号处理合成，无人声、无外部录音采样。
+Music and sound effects: original procedural DSP; no voice samples or third-party music recordings.

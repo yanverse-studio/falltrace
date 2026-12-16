@@ -1,0 +1,200 @@
+[
+  {
+    "file": "fir_tree_01_twig_diff_2k.jpg",
+    "sha256": "5504646d484a08649a9cd14402860063e69fd10072238f5afe72214e6bf478be",
+    "bytes": 1141996,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_twig_diff_2k.jpg"
+  },
+  {
+    "file": "fir_tree_01_twig_alpha_2k.jpg",
+    "sha256": "69c1a0ab17e57ef3b74913ba883b853e1c7a9409a9a43743cce1dd756a7adfee",
+    "bytes": 798315,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fir_tree_01/fir_tree_01_twig_alpha_2k.jpg"
+  },
+  {
+    "file": "fern_02_diff_1k.jpg",
+    "sha256": "a828a6e7b4c01c826911e2eac4b3afc7457dab7b3b392a31c681ed88b7d50029",
+    "bytes": 315705,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_diff_1k.jpg"
+  },
+  {
+    "file": "fern_02_alpha_1k.jpg",
+    "sha256": "4d8c4d57373651e500f1a3b2071cd59d2d9cc031bc30ff73bc8a5d2b2c91571a",
+    "bytes": 246038,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_alpha_1k.jpg"
+  },
+  {
+    "file": "grass_medium_01_diff_1k.jpg",
+    "sha256": "71495bd6a11fddcab0aaff38246fea1a7b802a705483f1c7cbca53955daa8050",
+    "bytes": 395673,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_diff_1k.jpg"
+  },
+  {
+    "file": "grass_medium_01_alpha_1k.jpg",
+    "sha256": "90ad8db2b471de6b61597c60bc218d1295c4bf68230be9083aa2001b9067b2e2",
+    "bytes": 447537,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/grass_medium_01/grass_medium_01_alpha_1k.jpg"
+  },
+  {
+    "file": "alps_field.jpg",
+    "sha256": "bb653d6abf959bd0248853f59a146c9719c039307f8379f7a41ae428ac33b80c",
+    "bytes": 53871215,
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/alps_field.jpg"
+  },
+  {
+    "file": "pine_bark_diff_1k.jpg",
+    "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab",
+    "bytes": 837641,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_diff_1k.jpg"
+  },
+  {
+    "file": "pine_bark_nor_gl_1k.jpg",
+    "sha256": "666e5f175a010f12577687dd8029125bff99110e6a97958afb295b34266437db",
+    "bytes": 1178440,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_nor_gl_1k.jpg"
+  },
+  {
+    "file": "pine_bark_arm_1k.jpg",
+    "sha256": "1ba20ec25c9f43327d6aa0ea809917854cff553ad7f21fb548e853a5b5ec701a",
+    "bytes": 810100,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_arm_1k.jpg"
+  },
+  {
+    "file": "mossy_rock_diff_1k.jpg",
+    "sha256": "4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540",
+    "bytes": 1124438,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_diff_1k.jpg"
+  },
+  {
+    "file": "mossy_rock_nor_gl_1k.jpg",
+    "sha256": "232cdd6a9fdfd01bb8bb1f8f604c53dbca79fa0d3d7995edf85c9945757aa8df",
+    "bytes": 995727,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_nor_gl_1k.jpg"
+  },
+  {
+    "file": "mossy_rock_arm_1k.jpg",
+    "sha256": "1c1b8da603c93e863ccb68a8f4fcc6ff02774b83d9a6e9422c7d4aa77397b6a3",
+    "bytes": 926941,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mossy_rock/mossy_rock_arm_1k.jpg"
+  },
+  {
+    "file": "weathered_brown_planks_diff_1k.jpg",
+    "sha256": "94833feda44e025a9139f7b5723ea84e4f0258d3b54939a79e1013c133085e29",
+    "bytes": 226049,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_diff_1k.jpg"
+  },
+  {
+    "file": "weathered_brown_planks_nor_gl_1k.jpg",
+    "sha256": "8d38f02f121c0e58eaedc19cd668faea21381ae3ff4d5332cd90de75e6683393",
+    "bytes": 223250,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_nor_gl_1k.jpg"
+  },
+  {
+    "file": "weathered_brown_planks_arm_1k.jpg",
+    "sha256": "a428a3a6f89f7bb5c945c9668f2ac6ec268736fda7a4a421fd3ec80d3946929c",
+    "bytes": 204214,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/weathered_brown_planks/weathered_brown_planks_arm_1k.jpg"
+  },
+  {
+    "file": "rocky_trail_diff_1k.jpg",
+    "sha256": "7f20d83cd4a67f9c38abf72f39f5a3749a962e90bdc156998be027b1227a5bd6",
+    "bytes": 1076180,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_diff_1k.jpg"
+  },
+  {
+    "file": "rocky_trail_nor_gl_1k.jpg",
+    "sha256": "087b8912c8cf40a528965c4282a5b3e4be011da5790273ffcdb5bd2697bde7dd",
+    "bytes": 1398291,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_nor_gl_1k.jpg"
+  },
+  {
+    "file": "rocky_trail_arm_1k.jpg",
+    "sha256": "4c1a5a64fad1049a9e9719a9af5f4b9d4eabef5307de81d7828f5170d0c4c172",
+    "bytes": 1085984,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocky_trail/rocky_trail_arm_1k.jpg"
+  },
+  {
+    "file": "forest_ground_04_diff_2k.jpg",
+    "sha256": "24b8aaf4c8547305d80b0e029ec365219ab1b90748d4ca5651bdc9e75bfde5e6",
+    "bytes": 4529321,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_ground_04/forest_ground_04_diff_2k.jpg"
+  },
+  {
+    "file": "forest_ground_04_nor_gl_2k.jpg",
+    "sha256": "b37ac799ed410976541e0011c246fca254e74eaa3f096ae7a7d74178db5a6d9b",
+    "bytes": 5288849,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_ground_04/forest_ground_04_nor_gl_2k.jpg"
+  },
+  {
+    "file": "forest_ground_04_arm_2k.jpg",
+    "sha256": "a6086cb5611fabcc3dd4c9ac74bcf6cf8ed5d07e136ebe51255a5a3bea9e42c6",
+    "bytes": 3418726,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_ground_04/forest_ground_04_arm_2k.jpg"
+  },
+  {
+    "file": "rocky_trail_02_diff_2k.jpg",
+    "sha256": "d755ac6c70729afce6bb78b9a265d16bdf599ece64f4f079d681433e77bb24a9",
+    "bytes": 3513677,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail_02/rocky_trail_02_diff_2k.jpg"
+  },
+  {
+    "file": "rocky_trail_02_nor_gl_2k.jpg",
+    "sha256": "d85fc706716b921e1511b5dc0730ed820c904fe68603605a161095501622c0dd",
+    "bytes": 5696654,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail_02/rocky_trail_02_nor_gl_2k.jpg"
+  },
+  {
+    "file": "rocky_trail_02_arm_2k.jpg",
+    "sha256": "2f8d71fb073c893e6a8330268d59eb85b4e3f46bbf41fa0b9bb7b230d1a0542f",
+    "bytes": 3878149,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocky_trail_02/rocky_trail_02_arm_2k.jpg"
+  },
+  {
+    "file": "leaf_scattered_gravel_diff_1k.jpg",
+    "sha256": "ef128c7caf2ee7b7da08caea5a5170157162e1773602a154b1a889cb9bf43492",
+    "bytes": 985591,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaf_scattered_gravel/leaf_scattered_gravel_diff_1k.jpg"
+  },
+  {
+    "file": "leaf_scattered_gravel_nor_gl_1k.jpg",
+    "sha256": "a6234429475e20b37542c3bc4744a53aafdb19b4fe102313035c4b8a34170db0",
+    "bytes": 1410078,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaf_scattered_gravel/leaf_scattered_gravel_nor_gl_1k.jpg"
+  },
+  {
+    "file": "leaf_scattered_gravel_arm_1k.jpg",
+    "sha256": "c8bcd6f341df86682a147be4d6ed3b29a3e33eef008b9cbfd71b4a7d9102db9a",
+    "bytes": 1052406,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leaf_scattered_gravel/leaf_scattered_gravel_arm_1k.jpg"
+  },
+  {
+    "file": "rock_face_03_diff_1k.jpg",
+    "sha256": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "bytes": 927082,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_diff_1k.jpg"
+  },
+  {
+    "file": "rock_face_03_nor_gl_1k.jpg",
+    "sha256": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "bytes": 1146788,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_nor_gl_1k.jpg"
+  },
+  {
+    "file": "rock_face_03_arm_1k.jpg",
+    "sha256": "a1f8e60eaf4f119071840e36e165d3a9185be62bd3ac7068ab6d886aa639d29f",
+    "bytes": 793241,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face_03/rock_face_03_arm_1k.jpg"
+  },
+  {
+    "file": "pizzo_pernice.jpg",
+    "sha256": "3cf28ea9b1f24ff5e8d61715d8a4a6630f533bbfeabbfeef693b154678c62eac",
+    "bytes": 47142391,
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/pizzo_pernice.jpg"
+  },
+  {
+    "file": "sunset_in_the_chalk_quarry.jpg",
+    "sha256": "e700f597dac52d6d49c3b1bc0d4f78d11e928c9e051df1fff2d5de34482777db",
+    "bytes": 3555791,
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/sunset_in_the_chalk_quarry.jpg"
+  }
+]

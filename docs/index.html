@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>坠速 FALLTRACE — 六人山地速降 · 免费下载</title>
+  <meta name="theme-color" content="#071517">
+  <meta name="description" content="从最后一排出发，追过五名对手。开源第一人称山地速降游戏，4 大赛区、32 条赛道、6 辆车。免费下载 Windows、Mac 与 Linux 版。">
+  <meta property="og:title" content="坠速 FALLTRACE · 抢到第一，再下山。">
+  <meta property="og:description" content="第一人称山地速降，32 条赛道，6 人同场。免费 · 离线 · 开源。">
+  <meta property="og:image" content="https://raw.githubusercontent.com/yanverse-studio/falltrace/main/docs/media/banner.jpg">
+  <link rel="icon" href="media/icon.png">
+  <link rel="preload" href="media/skyshore.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="tour.js"></script>
+</head>
+<body>
+  <a class="skip" href="#downloads">跳到下载</a>
+  <main>
+    <section class="hero" id="ride" aria-label="赛区预览">
+      <div class="world" aria-hidden="true">
+        <img src="media/skyshore.webp" class="scene" alt="">
+        <video muted loop playsinline preload="none" aria-hidden="true" poster="media/skyshore.webp"></video>
+      </div>
+      <div class="shade"></div>
+      <header class="wrap">
+        <a href="#ride" aria-label="FALLTRACE 首页"><img src="media/title_en.png" class="word" alt="FALLTRACE"></a>
+        <nav><a href="#controls">操作指南</a><a href="https://github.com/yanverse-studio/falltrace" aria-label="GitHub 开源仓库">GitHub <span aria-hidden="true">↗</span></a></nav>
+      </header>
+      <div class="copy wrap">
+        <div class="eyebrow"><i></i> 第一人称山地速降</div>
+        <h1><img src="media/title.png" alt="坠速"></h1>
+        <p>从最后一排出发，追过五名对手。</p>
+        <div class="numbers"><span><b>4</b> 赛区</span><span><b>32</b> 赛道</span><span><b>6</b> 辆车</span></div>
+        <a class="cta" href="#downloads">免费下载 <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3"><path d="M3 15v6h18v-6M12 2v13m-6-6 6 6 6-6"/></svg></a>
+        <span class="subline">桌面版　/　离线游玩　/　MIT 开源</span>
+      </div>
+      <div class="selector wrap">
+        <div class="film">
+          <span class="action"><em></em> IN-GAME</span>
+          <div class="caption" aria-live="polite"><span id="name">断云天路</span><span id="stats">2.40 KM　/　↓ 515 M</span></div>
+          <button id="pause" title="暂停预览" aria-label="暂停预览"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        </div>
+        <div class="regions" role="group" aria-label="切换赛区实机画面">
+          <button data-id="0" aria-pressed="false"><b>01</b> 迷雾森林 <small>MISTWOOD</small></button>
+          <button data-id="1" aria-pressed="true"><b>02</b> 云海绝壁 <small>SKYSHORE</small></button>
+          <button data-id="2" aria-pressed="false"><b>03</b> 极昼雪岭 <small>FROSTLINE</small></button>
+          <button data-id="3" aria-pressed="false"><b>04</b> 赤砂峡谷 <small>RED MESA</small></button>
+        </div>
+      </div>
+    </section>
+    <section id="downloads" class="wrap section">
+      <div class="section-title"><div><div class="eyebrow"><i></i> DOWNLOAD　/　V0.3.0</div><h2>选择你的电脑</h2></div>
+        <a class="textlink" href="https://github.com/yanverse-studio/falltrace/releases/tag/v0.3.0">发行说明与校验码 ↗</a></div>
+      <p class="intro">选一个版本，完整解压后启动。不用安装游戏引擎。<strong>手机上可看预览，游玩请用电脑。</strong></p>
+      <div class="builds">
+        <a href="https://github.com/yanverse-studio/falltrace/releases/download/v0.3.0/Falltrace-0.3.0-Windows-x64.zip"><span><b>Windows</b> x64</span><span>ZIP　·　266 MiB</span><svg viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 2v13m-6-6 6 6 6-6"/></svg></a>
+        <a href="https://github.com/yanverse-studio/falltrace/releases/download/v0.3.0/Falltrace-0.3.0-macOS-arm64.zip"><span><b>macOS</b> Apple 芯片</span><span>ZIP　·　257 MiB</span><svg viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 2v13m-6-6 6 6 6-6"/></svg></a>
+        <a href="https://github.com/yanverse-studio/falltrace/releases/download/v0.3.0/Falltrace-0.3.0-Linux-x64.zip"><span><b>Linux</b> x86_64</span><span>ZIP　·　260 MiB</span><svg viewBox="0 0 24 24"><path d="M3 15v6h18v-6M12 2v13m-6-6 6 6 6-6"/></svg></a>
+      </div>
+      <div class="smallprint">
+        <p>Windows 打开 <code>Falltrace.exe</code>，Linux 启动 <code>Falltrace.x86_64</code>，请保留同目录的 <code>.pck</code> 文件。Mac 打开 <code>Falltrace.app</code>。Mac 版为临时签名，未经公证；Windows 版未签名。若系统拦截，可改用 <a href="https://github.com/yanverse-studio/falltrace#readme">Godot 4.8 运行源码</a>。Windows 和 Linux 为跨平台导出，尚未在目标系统实测。</p>
+        <div class="links"><a class="textlink" href="https://github.com/yanverse-studio/falltrace/archive/refs/tags/v0.3.0.zip">下载完整源码 ↓</a><button id="share">复制下载页链接</button></div>
+      </div>
+    </section>
+    <section id="controls" class="wrap controls">
+      <figure><img alt="两名参与六人赛的骑手一同跃过悬桥" loading="lazy" src="media/launch.webp"><figcaption><i></i> 云海绝壁　/　飞跃线</figcaption></figure>
+      <div><div class="eyebrow"><i></i> FIRST RUN</div><h2>第一趟怎么骑？</h2>
+        <p>回车出发。默认和五名电脑骑手同场，不是联网对战。跟住前车蓄能，变线再冲刺。新手可以先选游隼，去迷雾森林练手。</p>
+        <dl>
+          <div><dt><kbd> P </kbd></dt><dd>切换单人计时、入门、竞速、精英</dd></div>
+          <div><dt><kbd>T</kbd> <kbd>G</kbd></dt><dd>选赛道、进车库</dd></div>
+          <div><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>踩踏、制动</dd></div>
+          <div><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>左右转向</dd></div>
+          <div><dt><kbd>空格</kbd> <kbd>Shift</kbd></dt><dd>蓄力跳、破风冲刺</dd></div>
+          <div><dt><kbd>F</kbd> <kbd>Tab</kbd></dt><dd>切换全屏、查看指南</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="#ride"><img src="media/title_en.png" alt="FALLTRACE"></a><span>GODOT 4.8　/　<a href="https://github.com/yanverse-studio/falltrace/blob/main/LICENSE">MIT</a>　/　<a href="https://github.com/yanverse-studio/falltrace/tree/main/game/licenses">素材署名</a></span></footer>
+</body>
+</html>

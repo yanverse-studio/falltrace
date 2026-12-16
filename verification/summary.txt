@@ -1,0 +1,127 @@
+FALLTRACE 0.3.0  ·  离线物理与赛况回归
+Godot 4.8 stable  ·  Apple Silicon  ·  120 Hz 固定步长
+
+验证 32 条路线，6 种车，3 种天气，2 档转向辅助，共 1,152 次单人完整试骑。
+另有 32 条路线 × 3 档对手强度，共 96 场六人比赛；各场使用轮换的车辆和天气。
+合计 10,182 次断言，0 失败。按赛区分别运行，通用的编队测试计入各次运行。
+
+试骑会主动走线、变速、跳跃和选择岔路。完赛可包含跌落后恢复，不等于无碰撞。
+比赛结束以玩家过线时为准。方括号里为 5 位本机对手此时的赛道里程（米）。
+对手强度 1 入门 / 2 竞速 / 3 精英；不模拟网络或使用真人数据。
+
+强度 1：完赛 32 场，平均超车 5.3 次。
+强度 2：完赛 32 场，平均超车 5.9 次。
+强度 3：完赛 32 场，平均超车 5.1 次。
+
+复查命令（在仓库根目录，把 N 分别换成 0、1、2、3）：
+godot --headless --path game --import
+godot --headless --path game --script "$PWD/verification/ride.gd" -- district N full
+godot --headless --path game --script "$PWD/verification/race.gd" -- district N
+
+ROUTE TEST: 288 complete runs | 2466 assertions | 0 failures
+GROUP TEST: 24 complete races | 151 assertions | 0 failures
+ROUTE TEST: 288 complete runs | 2368 assertions | 0 failures
+GROUP TEST: 24 complete races | 151 assertions | 0 failures
+ROUTE TEST: 288 complete runs | 2376 assertions | 0 failures
+GROUP TEST: 24 complete races | 151 assertions | 0 failures
+ROUTE TEST: 288 complete runs | 2368 assertions | 0 failures
+GROUP TEST: 24 complete races | 151 assertions | 0 failures
+
+比赛记录：赛道编号、车辆编号（从 0 开始）、强度、天气 | 时间、名次、超车次数、带权跟车秒数、名次变化、近车时间等
+
+RACE 01 3 1 1 | 85.77s #1, 5 passes, 4.16s draft, 5 position changes, 19% near, 17% pack, 1.08m minimum, 2 CPU falls [1870, 1952, 1787, 1615, 1773]
+RACE 01 0 2 2 | 107.37s #4, 6 passes, 13.85s draft, 14 position changes, 69% near, 51% pack, 1.09m minimum, 4 CPU falls [2400, 2400, 2400, 2324, 2388]
+RACE 01 3 3 0 | 88.53s #1, 6 passes, 6.45s draft, 11 position changes, 54% near, 41% pack, 1.08m minimum, 5 CPU falls [2370, 2273, 2134, 2011, 2245]
+RACE 02 4 1 2 | 85.25s #1, 5 passes, 3.94s draft, 5 position changes, 25% near, 15% pack, 1.09m minimum, 1 CPU falls [1754, 1632, 2121, 1575, 1631]
+RACE 02 1 2 0 | 87.58s #1, 6 passes, 6.70s draft, 7 position changes, 52% near, 35% pack, 1.09m minimum, 1 CPU falls [2291, 2070, 2275, 2026, 2244]
+RACE 02 4 3 1 | 80.38s #1, 5 passes, 6.41s draft, 5 position changes, 19% near, 21% pack, 1.09m minimum, 2 CPU falls [2228, 2124, 1955, 2081, 2173]
+RACE 03 5 1 0 | 93.76s #1, 5 passes, 4.12s draft, 5 position changes, 22% near, 23% pack, 1.09m minimum, 2 CPU falls [2008, 1929, 1984, 1708, 1898]
+RACE 03 2 2 1 | 92.18s #3, 6 passes, 3.29s draft, 9 position changes, 35% near, 18% pack, 1.09m minimum, 1 CPU falls [2400, 2175, 2400, 2017, 2088]
+RACE 03 5 3 2 | 91.72s #1, 6 passes, 7.41s draft, 7 position changes, 52% near, 19% pack, 1.09m minimum, 5 CPU falls [2290, 2077, 2063, 2089, 2316]
+RACE 04 0 1 1 | 85.69s #1, 5 passes, 5.23s draft, 5 position changes, 29% near, 26% pack, 1.09m minimum, 1 CPU falls [1950, 1988, 1766, 1645, 1569]
+RACE 04 3 2 2 | 89.83s #1, 6 passes, 5.25s draft, 9 position changes, 26% near, 20% pack, 1.09m minimum, 3 CPU falls [2275, 2124, 2020, 1891, 1951]
+RACE 04 0 3 0 | 90.28s #2, 6 passes, 5.95s draft, 8 position changes, 31% near, 27% pack, 1.09m minimum, 5 CPU falls [2400, 2140, 2186, 2086, 2249]
+RACE 05 1 1 2 | 88.13s #1, 5 passes, 6.01s draft, 5 position changes, 16% near, 16% pack, 1.10m minimum, 2 CPU falls [1752, 1819, 1943, 1762, 1715]
+RACE 05 4 2 0 | 89.85s #3, 7 passes, 4.96s draft, 13 position changes, 52% near, 33% pack, 1.09m minimum, 2 CPU falls [2213, 2400, 2400, 1960, 2098]
+RACE 05 1 3 1 | 88.86s #3, 4 passes, 4.72s draft, 5 position changes, 54% near, 47% pack, 1.09m minimum, 2 CPU falls [2268, 2400, 2334, 2400, 2275]
+RACE 06 2 1 0 | 100.44s #1, 5 passes, 7.24s draft, 5 position changes, 18% near, 18% pack, 1.09m minimum, 0 CPU falls [2179, 2263, 2198, 1887, 1959]
+RACE 06 5 2 1 | 92.23s #2, 5 passes, 4.86s draft, 8 position changes, 60% near, 35% pack, 1.09m minimum, 2 CPU falls [2400, 2272, 2316, 2211, 2110]
+RACE 06 2 3 2 | 98.60s #2, 5 passes, 5.48s draft, 6 position changes, 36% near, 27% pack, 1.09m minimum, 3 CPU falls [2376, 2400, 2345, 2357, 2358]
+RACE 07 3 1 1 | 92.13s #1, 7 passes, 5.64s draft, 9 position changes, 27% near, 30% pack, 1.09m minimum, 0 CPU falls [1908, 1845, 2273, 1795, 1901]
+RACE 07 0 2 2 | 92.32s #1, 8 passes, 8.11s draft, 11 position changes, 45% near, 24% pack, 1.09m minimum, 3 CPU falls [2196, 2150, 2239, 2054, 2192]
+RACE 07 3 3 0 | 91.79s #3, 4 passes, 3.93s draft, 13 position changes, 49% near, 30% pack, 1.09m minimum, 0 CPU falls [2400, 2369, 2334, 2323, 2400]
+RACE 08 4 1 2 | 93.30s #1, 5 passes, 3.98s draft, 5 position changes, 16% near, 16% pack, 1.10m minimum, 2 CPU falls [1907, 1943, 2090, 1742, 1743]
+RACE 08 1 2 0 | 93.81s #3, 4 passes, 6.93s draft, 5 position changes, 18% near, 21% pack, 1.09m minimum, 3 CPU falls [2400, 2334, 2400, 1983, 2153]
+RACE 08 4 3 1 | 92.55s #2, 5 passes, 10.69s draft, 6 position changes, 58% near, 34% pack, 1.09m minimum, 6 CPU falls [2400, 2205, 2253, 2251, 2257]
+RACE 09 5 1 0 | 87.61s #1, 5 passes, 4.92s draft, 5 position changes, 33% near, 25% pack, 1.10m minimum, 0 CPU falls [1935, 1784, 2133, 1889, 1737]
+RACE 09 2 2 1 | 90.19s #2, 8 passes, 6.18s draft, 12 position changes, 32% near, 19% pack, 1.09m minimum, 0 CPU falls [2400, 2273, 2351, 2034, 2247]
+RACE 09 5 3 2 | 90.67s #4, 3 passes, 4.40s draft, 6 position changes, 27% near, 29% pack, 1.10m minimum, 4 CPU falls [2400, 2400, 2400, 2060, 2344]
+RACE 10 0 1 1 | 84.67s #1, 5 passes, 7.03s draft, 5 position changes, 19% near, 17% pack, 1.09m minimum, 1 CPU falls [1705, 1710, 1741, 1707, 1704]
+RACE 10 3 2 2 | 84.53s #1, 5 passes, 5.11s draft, 5 position changes, 22% near, 20% pack, 1.09m minimum, 1 CPU falls [2087, 2147, 2020, 1889, 1932]
+RACE 10 0 3 0 | 82.08s #1, 5 passes, 6.88s draft, 5 position changes, 29% near, 26% pack, 1.09m minimum, 3 CPU falls [2193, 2268, 2155, 2310, 1956]
+RACE 11 1 1 2 | 89.06s #1, 5 passes, 5.58s draft, 5 position changes, 22% near, 17% pack, 1.09m minimum, 2 CPU falls [1894, 1986, 1980, 1657, 1675]
+RACE 11 4 2 0 | 82.42s #1, 5 passes, 1.28s draft, 5 position changes, 13% near, 14% pack, 1.09m minimum, 0 CPU falls [2187, 2085, 2113, 1807, 2040]
+RACE 11 1 3 1 | 87.24s #3, 3 passes, 8.50s draft, 3 position changes, 34% near, 22% pack, 1.09m minimum, 1 CPU falls [2400, 2400, 2314, 2276, 2362]
+RACE 12 2 1 0 | 101.78s #1, 7 passes, 5.79s draft, 9 position changes, 30% near, 14% pack, 1.09m minimum, 0 CPU falls [2040, 2087, 2291, 1965, 2147]
+RACE 12 5 2 1 | 90.08s #2, 5 passes, 11.74s draft, 6 position changes, 56% near, 32% pack, 1.11m minimum, 2 CPU falls [2323, 2400, 2048, 2081, 2233]
+RACE 12 2 3 2 | 110.92s #6, 4 passes, 6.18s draft, 10 position changes, 45% near, 40% pack, 1.09m minimum, 2 CPU falls [2400, 2400, 2400, 2400, 2400]
+RACE 13 3 1 1 | 85.48s #1, 5 passes, 5.75s draft, 5 position changes, 20% near, 16% pack, 1.12m minimum, 1 CPU falls [1926, 1852, 2060, 1589, 1620]
+RACE 13 0 2 2 | 93.03s #1, 6 passes, 14.89s draft, 9 position changes, 60% near, 25% pack, 1.09m minimum, 1 CPU falls [2349, 2303, 2273, 2045, 2099]
+RACE 13 3 3 0 | 85.32s #1, 5 passes, 7.23s draft, 7 position changes, 42% near, 27% pack, 1.09m minimum, 0 CPU falls [2260, 2283, 2334, 2185, 2242]
+RACE 14 4 1 2 | 91.51s #1, 5 passes, 6.07s draft, 7 position changes, 17% near, 18% pack, 1.09m minimum, 1 CPU falls [1955, 1870, 1944, 1867, 1793]
+RACE 14 1 2 0 | 89.42s #2, 4 passes, 9.90s draft, 4 position changes, 33% near, 28% pack, 1.10m minimum, 0 CPU falls [2400, 2284, 2221, 1974, 2180]
+RACE 14 4 3 1 | 85.71s #1, 5 passes, 10.50s draft, 7 position changes, 84% near, 21% pack, 1.09m minimum, 2 CPU falls [2390, 2257, 2179, 2111, 2293]
+RACE 15 5 1 0 | 91.48s #1, 5 passes, 7.16s draft, 5 position changes, 32% near, 34% pack, 1.10m minimum, 1 CPU falls [2022, 2127, 2110, 1745, 1739]
+RACE 15 2 2 1 | 99.56s #4, 7 passes, 10.33s draft, 12 position changes, 62% near, 53% pack, 1.09m minimum, 2 CPU falls [2400, 2400, 2400, 2287, 2376]
+RACE 15 5 3 2 | 95.65s #3, 4 passes, 5.67s draft, 5 position changes, 53% near, 57% pack, 1.10m minimum, 8 CPU falls [2400, 2190, 2141, 2196, 2400]
+RACE 16 0 1 1 | 95.46s #1, 7 passes, 3.84s draft, 11 position changes, 33% near, 31% pack, 1.09m minimum, 3 CPU falls [1951, 2166, 2026, 1813, 1872]
+RACE 16 3 2 2 | 104.79s #3, 6 passes, 6.72s draft, 9 position changes, 51% near, 30% pack, 1.09m minimum, 10 CPU falls [2391, 2400, 2400, 2253, 2204]
+RACE 16 0 3 0 | 95.87s #3, 6 passes, 11.73s draft, 13 position changes, 69% near, 56% pack, 1.09m minimum, 8 CPU falls [2400, 2400, 2128, 2205, 2354]
+RACE 17 1 1 2 | 88.46s #1, 5 passes, 3.46s draft, 5 position changes, 19% near, 19% pack, 1.09m minimum, 3 CPU falls [1943, 1766, 1899, 1720, 1705]
+RACE 17 4 2 0 | 90.83s #1, 8 passes, 8.42s draft, 13 position changes, 48% near, 43% pack, 1.09m minimum, 3 CPU falls [2215, 2169, 2226, 2079, 2059]
+RACE 17 1 3 1 | 88.34s #2, 5 passes, 6.02s draft, 6 position changes, 40% near, 38% pack, 1.11m minimum, 3 CPU falls [2253, 2241, 2357, 2319, 2400]
+RACE 18 2 1 0 | 89.47s #1, 6 passes, 6.41s draft, 7 position changes, 34% near, 20% pack, 1.09m minimum, 0 CPU falls [1930, 1885, 2088, 1647, 1597]
+RACE 18 5 2 1 | 91.01s #1, 5 passes, 8.90s draft, 7 position changes, 62% near, 31% pack, 1.12m minimum, 5 CPU falls [2243, 2296, 2318, 1987, 2261]
+RACE 18 2 3 2 | 96.10s #4, 8 passes, 10.57s draft, 16 position changes, 74% near, 40% pack, 1.09m minimum, 3 CPU falls [2400, 2375, 2400, 2400, 2311]
+RACE 19 3 1 1 | 92.25s #1, 5 passes, 5.30s draft, 5 position changes, 25% near, 16% pack, 1.09m minimum, 0 CPU falls [2114, 1876, 1961, 1929, 1799]
+RACE 19 0 2 2 | 107.85s #4, 8 passes, 9.83s draft, 14 position changes, 56% near, 41% pack, 1.09m minimum, 6 CPU falls [2400, 2400, 2302, 2261, 2400]
+RACE 19 3 3 0 | 90.86s #1, 5 passes, 6.97s draft, 5 position changes, 35% near, 12% pack, 1.09m minimum, 6 CPU falls [2317, 2370, 2146, 2144, 2133]
+RACE 20 4 1 2 | 106.23s #1, 6 passes, 1.33s draft, 7 position changes, 17% near, 12% pack, 1.09m minimum, 2 CPU falls [2041, 2308, 2249, 1986, 2014]
+RACE 20 1 2 0 | 89.67s #1, 5 passes, 6.00s draft, 5 position changes, 27% near, 23% pack, 1.10m minimum, 6 CPU falls [2009, 2091, 2132, 2000, 1948]
+RACE 20 4 3 1 | 99.68s #2, 6 passes, 4.12s draft, 8 position changes, 63% near, 39% pack, 1.10m minimum, 9 CPU falls [2354, 2122, 2332, 2294, 2400]
+RACE 21 5 1 0 | 104.98s #1, 5 passes, 5.86s draft, 5 position changes, 23% near, 21% pack, 1.09m minimum, 3 CPU falls [2234, 2184, 2270, 2082, 2159]
+RACE 21 2 2 1 | 103.36s #5, 10 passes, 6.17s draft, 19 position changes, 62% near, 52% pack, 1.09m minimum, 5 CPU falls [2400, 2400, 2400, 2207, 2400]
+RACE 21 5 3 2 | 112.28s #5, 3 passes, 12.53s draft, 9 position changes, 47% near, 29% pack, 1.10m minimum, 15 CPU falls [2400, 2400, 2400, 2400, 2300]
+RACE 22 0 1 1 | 92.96s #1, 5 passes, 2.50s draft, 5 position changes, 25% near, 18% pack, 1.09m minimum, 4 CPU falls [2074, 1929, 2025, 1681, 1860]
+RACE 22 3 2 2 | 92.35s #1, 5 passes, 7.46s draft, 7 position changes, 35% near, 32% pack, 1.10m minimum, 4 CPU falls [2336, 2114, 2195, 1923, 2259]
+RACE 22 0 3 0 | 89.87s #3, 5 passes, 8.52s draft, 7 position changes, 52% near, 45% pack, 1.09m minimum, 2 CPU falls [2390, 2296, 2400, 2276, 2400]
+RACE 23 1 1 2 | 92.18s #1, 5 passes, 9.32s draft, 5 position changes, 31% near, 19% pack, 1.12m minimum, 4 CPU falls [1932, 1837, 2036, 1775, 1639]
+RACE 23 4 2 0 | 91.26s #1, 5 passes, 3.18s draft, 5 position changes, 29% near, 20% pack, 1.09m minimum, 3 CPU falls [2012, 2204, 2268, 2025, 1999]
+RACE 23 1 3 1 | 88.01s #1, 5 passes, 6.90s draft, 6 position changes, 30% near, 21% pack, 1.09m minimum, 6 CPU falls [2325, 2259, 2277, 1950, 2033]
+RACE 24 2 1 0 | 99.19s #1, 5 passes, 6.00s draft, 5 position changes, 21% near, 16% pack, 1.09m minimum, 3 CPU falls [2228, 2045, 2041, 1860, 1894]
+RACE 24 5 2 1 | 92.16s #1, 5 passes, 6.98s draft, 5 position changes, 37% near, 25% pack, 1.09m minimum, 9 CPU falls [2260, 2301, 2241, 1851, 2062]
+RACE 24 2 3 2 | 103.10s #3, 8 passes, 14.00s draft, 15 position changes, 69% near, 60% pack, 1.09m minimum, 6 CPU falls [2400, 2400, 2329, 2365, 2339]
+RACE 25 3 1 1 | 86.03s #1, 5 passes, 6.43s draft, 5 position changes, 18% near, 18% pack, 1.09m minimum, 0 CPU falls [1768, 1996, 1937, 1769, 1610]
+RACE 25 0 2 2 | 87.74s #1, 5 passes, 7.27s draft, 5 position changes, 22% near, 23% pack, 1.09m minimum, 2 CPU falls [2190, 2174, 2154, 2082, 1992]
+RACE 25 3 3 0 | 85.58s #1, 5 passes, 10.33s draft, 5 position changes, 64% near, 64% pack, 1.09m minimum, 2 CPU falls [2267, 2209, 2324, 2296, 2205]
+RACE 26 4 1 2 | 86.09s #1, 5 passes, 1.35s draft, 5 position changes, 10% near, 10% pack, 1.09m minimum, 1 CPU falls [1775, 1692, 1838, 1594, 1773]
+RACE 26 1 2 0 | 90.04s #1, 5 passes, 11.45s draft, 5 position changes, 66% near, 52% pack, 1.14m minimum, 2 CPU falls [2361, 2270, 2177, 1998, 2181]
+RACE 26 4 3 1 | 80.18s #1, 5 passes, 1.35s draft, 5 position changes, 14% near, 13% pack, 1.09m minimum, 1 CPU falls [2205, 2247, 2123, 2015, 2112]
+RACE 27 5 1 0 | 90.99s #1, 6 passes, 9.14s draft, 7 position changes, 31% near, 21% pack, 1.09m minimum, 3 CPU falls [1851, 2029, 1946, 1783, 1760]
+RACE 27 2 2 1 | 92.10s #1, 6 passes, 5.29s draft, 7 position changes, 53% near, 36% pack, 1.09m minimum, 1 CPU falls [2342, 2197, 2399, 2119, 2377]
+RACE 27 5 3 2 | 97.84s #3, 5 passes, 9.27s draft, 11 position changes, 49% near, 28% pack, 1.09m minimum, 8 CPU falls [2400, 2400, 2158, 2287, 2398]
+RACE 28 0 1 1 | 91.43s #1, 6 passes, 4.48s draft, 7 position changes, 31% near, 23% pack, 1.09m minimum, 0 CPU falls [1967, 1861, 2188, 1905, 1751]
+RACE 28 3 2 2 | 89.54s #1, 5 passes, 8.83s draft, 5 position changes, 26% near, 18% pack, 1.11m minimum, 8 CPU falls [1993, 1988, 2103, 1952, 1843]
+RACE 28 0 3 0 | 96.41s #4, 4 passes, 6.39s draft, 8 position changes, 34% near, 14% pack, 1.09m minimum, 7 CPU falls [2400, 2400, 2400, 2068, 2330]
+RACE 29 1 1 2 | 90.11s #1, 5 passes, 7.23s draft, 5 position changes, 33% near, 33% pack, 1.10m minimum, 5 CPU falls [1970, 1894, 2008, 1724, 1647]
+RACE 29 4 2 0 | 86.08s #1, 5 passes, 2.70s draft, 7 position changes, 20% near, 13% pack, 1.09m minimum, 6 CPU falls [2249, 2011, 2021, 1733, 1987]
+RACE 29 1 3 1 | 89.42s #2, 4 passes, 10.78s draft, 8 position changes, 52% near, 53% pack, 1.09m minimum, 7 CPU falls [2400, 2131, 2117, 2254, 2288]
+RACE 30 2 1 0 | 101.48s #1, 5 passes, 6.17s draft, 5 position changes, 15% near, 18% pack, 1.09m minimum, 1 CPU falls [2107, 2070, 2243, 2073, 1927]
+RACE 30 5 2 1 | 95.47s #2, 5 passes, 7.60s draft, 6 position changes, 45% near, 32% pack, 1.10m minimum, 4 CPU falls [2400, 2191, 2354, 2139, 2121]
+RACE 30 2 3 2 | 105.69s #5, 7 passes, 7.61s draft, 15 position changes, 60% near, 55% pack, 1.09m minimum, 7 CPU falls [2400, 2400, 2250, 2400, 2400]
+RACE 31 3 1 1 | 90.06s #1, 5 passes, 4.27s draft, 5 position changes, 21% near, 16% pack, 1.09m minimum, 1 CPU falls [1967, 2041, 1940, 1679, 1868]
+RACE 31 0 2 2 | 98.81s #3, 7 passes, 6.68s draft, 11 position changes, 65% near, 48% pack, 1.09m minimum, 4 CPU falls [2400, 2400, 2286, 2095, 2336]
+RACE 31 3 3 0 | 89.99s #3, 6 passes, 6.49s draft, 9 position changes, 48% near, 45% pack, 1.09m minimum, 3 CPU falls [2400, 2400, 2366, 2289, 2144]
+RACE 32 4 1 2 | 100.66s #1, 6 passes, 7.66s draft, 7 position changes, 23% near, 15% pack, 1.09m minimum, 2 CPU falls [2074, 2089, 2287, 1975, 1940]
+RACE 32 1 2 0 | 86.55s #1, 5 passes, 6.81s draft, 5 position changes, 36% near, 19% pack, 1.10m minimum, 7 CPU falls [1924, 1913, 2198, 1930, 2059]
+RACE 32 4 3 1 | 84.83s #1, 7 passes, 4.43s draft, 9 position changes, 37% near, 36% pack, 1.09m minimum, 5 CPU falls [2109, 2129, 2077, 2116, 2248]

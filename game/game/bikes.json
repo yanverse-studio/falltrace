@@ -1,0 +1,44 @@
+[
+  {
+    "name":"游隼", "code":"KESTREL", "class":"全能", "paint":"d6fe26",
+    "kit":"四连杆软尾  /  双肩前叉  /  29″", "feel":"均衡的抓地和回弹，适合第一次下山。",
+    "base":1290, "kg":16.4, "radius":369, "rear":369, "fork":180, "shock":170,
+    "speed":26.3, "brake":14.8, "grip":1.01, "turn":1.0, "travel":1.0, "drive":1.0,
+    "rolling":0.019, "drag":0.58, "inertia":3.9, "damping":0.78, "wet_loss":0.20, "hub":1.0
+  },
+  {
+    "name":"霜线", "code":"FROST", "class":"湿地", "paint":"31d0e6",
+    "kit":"高位气压后胆  /  护手挡泥板  /  宽胎", "feel":"宽胎湿地抓得牢，代价是旱地滑行阻力大。",
+    "base":1240, "kg":17.3, "radius":377, "rear":377, "fork":170, "shock":155,
+    "speed":24.9, "brake":16.3, "grip":1.19, "turn":0.94, "travel":0.94, "drive":0.97,
+    "rolling":0.026, "drag":0.64, "inertia":5.3, "damping":0.91, "wet_loss":0.065, "hub":0.75
+  },
+  {
+    "name":"焰尾", "code":"CINDER", "class":"极速", "paint":"ff531e",
+    "kit":"低伏竞速架  /  五辐轮组  /  一体把", "feel":"低风阻、滑行保速好，长轴距进弯要更早。",
+    "base":1350, "kg":15.2, "radius":367, "rear":353, "fork":165, "shock":150,
+    "speed":29.4, "brake":13.6, "grip":0.85, "turn":0.89, "travel":0.88, "drive":1.05,
+    "rolling":0.014, "drag":0.43, "inertia":3.6, "damping":0.85, "wet_loss":0.25, "hub":1.29
+  },
+  {
+    "name":"云雀", "code":"LARK", "class":"灵动", "paint":"fff8e9",
+    "kit":"硬尾跳跃架  /  高抬把  /  26″ 单速", "feel":"轻巧短轴，变向和起跳很快。硬尾怕重落地。",
+    "base":1100, "kg":11.7, "radius":334, "rear":334, "fork":120, "shock":0,
+    "speed":25.8, "brake":14.3, "grip":0.93, "turn":1.27, "travel":0.64, "drive":1.13,
+    "rolling":0.017, "drag":0.61, "inertia":2.9, "damping":0.66, "wet_loss":0.21, "hub":1.56
+  },
+  {
+    "name":"紫电", "code":"VOLT", "class":"冲刺", "paint":"b797ff",
+    "kit":"中置助力  /  集成电池  /  动能仪表", "feel":"踩踏时有低速助力，松脚断开，出弯加速快。",
+    "base":1255, "kg":21.8, "radius":365, "rear":352, "fork":160, "shock":150,
+    "speed":27.1, "brake":15.4, "grip":0.97, "turn":1.08, "travel":0.86, "drive":1.27,
+    "rolling":0.021, "drag":0.56, "inertia":4.4, "damping":0.80, "wet_loss":0.19, "hub":0.87
+  },
+  {
+    "name":"岩甲", "code":"BASALT", "class":"重装", "paint":"ffad21",
+    "kit":"桁架车身  /  倒冲双肩叉  /  长行程弹簧", "feel":"长行程吃得下大落差，车身重，换向稍慢。",
+    "base":1380, "kg":20.4, "radius":386, "rear":369, "fork":215, "shock":205,
+    "speed":25.2, "brake":16.1, "grip":1.10, "turn":0.88, "travel":1.35, "drive":0.91,
+    "rolling":0.025, "drag":0.66, "inertia":6.2, "damping":0.75, "wet_loss":0.16, "hub":0.62
+  }
+]

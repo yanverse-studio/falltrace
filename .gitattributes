@@ -1,0 +1,11 @@
+*.gd text eol=lf
+*.tscn text eol=lf
+*.godot text eol=lf
+*.gdshader text eol=lf
+*.py text eol=lf
+*.ride binary
+*.jpg binary
+*.ttf binary
+*.png binary
+*.ogg binary
+*.webp binary
