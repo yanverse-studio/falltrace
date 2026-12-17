@@ -81,9 +81,18 @@ def cascade(s,side,part):
 
 def signature(part,lib):
     for k in range(4):lib.add('tor%d'%k,column(k))
-    def rock(s,x,p,w,h,depth,tilt=.0,shadow=True):
+    def rock(s,x,p,w,h,depth,tilt=.0,shadow=True,outcrop=False):
         b=yaw(u(-.87,.87))@rotate(Z,tilt);k=R.randrange(4)
-        lib.place('tor%d'%k,s//CHUNK,p,b,(w,h,depth),gray(u(.71,1)),0,shadow)
+        shade=gray(u(.71,1))
+        if outcrop:
+            # Keep the portals and structural ledge ribs. Drop isolated pillars
+            # from the valley side without changing the random stream for arches.
+            window=float(vista(s,x))
+            cluster=.5+.5*m.sin(s*.083+COURSE*.63+abs(x)*.081)
+            if window>.81 or cluster<.23+window*.39:return
+            if abs(x)>66.:return
+            h*=max(.21,1.-window)*(.62+.38*cluster)
+        lib.place('tor%d'%k,s//CHUNK,p,b,(w,h,depth),shade,0,shadow)
     if ZONE==3:
         lib.add('agave',herb());lib.add('saguaro',cactus())
     if ZONE==1:
@@ -101,7 +110,7 @@ def signature(part,lib):
         if ZONE==2 and not (88<s<218 or 307<s<407 or 1180<s<1410 or 2030<s<2340):continue
         p=world(s,x,terrain=True);w=min(d*.32,u(.91,6.3));h=w*u(.93,5.25) if ZONE!=1 else w*u(.68,3.9)
         if ZONE==2:h*=.69
-        rock(s,x,p-Y*.53,w,h,w*u(.59,1.3),u(-.13,.13))
+        rock(s,x,p-Y*.53,w,h,w*u(.59,1.3),u(-.13,.13),outcrop=True)
     for j in range(770 if ZONE==3 else 364):
         s=u(-28,2455.);sg=R.choice([-1,1]);x=sg*u(28,116);w=u(3.4,min(18.,.288*abs(x)))
         if any(a-20<s<b+23 for a,b,*_ in FORKS) and abs(x)<68:continue
@@ -109,21 +118,17 @@ def signature(part,lib):
         if ZONE==1 and any(a-31<s<b+31 and sg==sd for a,b,sd in LEDGES) and j%6!=0:continue
         p=world(s,x,terrain=True);h=w*u(1.2,3.91)
         if ZONE==2:h*=.76
-        rock(s,x,p-Y*2.,w,h,w*u(.76,1.36),u(-.08,.08),False)
+        rock(s,x,p-Y*2.,w,h,w*u(.76,1.36),u(-.08,.08),False,True)
     if ZONE==1:
         for a,b,side in LEDGES:
             for j in range(a+1,b,8):
                 # Narrow outcrops emerge below the ledge; no rail between the pegs.
-                x=side*(width(j)+6.2);p=world(j,x,-61.)
-                rock(j,x,p,3.31,u(46.,58.),3.55,0.,False)
+                x=side*(width(j)+4.6);p=world(j,x,-74.)
+                rock(j,x,p,3.87,u(44.,56.),4.73,0.,False)
             for j in np.arange(a+3,b-2,4.9):
                 o=part(j);B=frame(j);p=world(j,side*(width(j)-.045),.02)
                 o.box('paint',p+Y*.13,(.093,.68,.091),'12202a',B);o.box('paint',p+Y*.385,(.12,.22,.103),'ff591c',B)
                 o.box('paint',p+Y*.324,(.123,.041,.106),'ffdfa6',B)
-            for k in range(a//48,b//48+1):
-                t=np.linspace(max(a,48*k),min(b,48*(k+1)),14);x=np.linspace(7,145,21)*side;rr,ss=np.meshgrid(x,t);pp=world(ss,rr)
-                pp[:,:,1]=sample(YY,ss)-63.+.039*np.sin(rr+ss*.77)
-                part(k*48).add('lake',pp,grid_f(len(x),len(t)-1),Y,uv=np.stack((rr*.091,ss*.082),axis=2))
         for t in [126,301,447,915,1289,1500,1876,2246]:cascade(t,1 if ledge(t)>0 else -1,part)
     if ZONE==3:
         for j in range(1680):

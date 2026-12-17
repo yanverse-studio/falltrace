@@ -1,7 +1,7 @@
 """Instanced western firs, moss, ferns, rock outcrops and the deep valley tree line."""
 from geometry import *
 from tour import *
-from ridge import ledge
+from ridge import ledge,vista,smooth,POOL_Y
 from ridge import CHUNK,END,POST,START,world,frame,ground_y,width,BRIDGES,FORKS,ROCKS,LOGS,GATES,sample,DITCH,WOOD,HD,WD,XX,ZZ,YY,CURV
 from scipy.spatial import ConvexHull
 from scipy.spatial.transform import Rotation
@@ -91,6 +91,7 @@ def scatter(lib):
     for i in range(3):lib.add('stone%d'%i,rock(i));lib.add('grass%d'%i,grass(i))
     lib.add('fern',fern());lib.add('snag',stump());lib.add('timber',fallen())
     A=np.random.default_rng(234+COURSE*101);uniform=A.uniform
+    thin=np.random.default_rng(13457+COURSE*307)
     def fill(density,lateral,fn,can_bridge=False):
         n=int(density*(POST-START-2));s=uniform(START+1,POST-1,n);side=A.choice([-1.,1.],n);r=uniform(*lateral,n);x=(width(s)+r)*side
         ok=np.full(n,True)
@@ -107,12 +108,28 @@ def scatter(lib):
             if ZONE==1 and fn==cliff:ok&=(r<1.7)|(r>4.1)|(abs(f)<.2)
             if ZONE==2 and fn in [tree,grove,small]:ok&=~(((s>70)&(s<172)|(s>309)&(s<394)|(s>2089)&(s<2255)) & (side>0))
             if ZONE==2 and fn==tree:ok&=(r>2.1)
+        if fn in (tree,grove,small,cliff):
+            # Plant clumps rather than a constant-width tunnel. Clear both
+            # full-detail firs and the cards behind them at a lookout. Small
+            # rocks, ferns, grasses and course pegs still give a speed cue.
+            open_side=smooth(.05,.91,vista(s,x))
+            patch=.5+.5*np.sin(.152*s+side*1.6+COURSE+.076*r)
+            if fn==tree:
+                rate=(.33+.46*patch)*(1.-open_side)**2+.005
+            elif fn==grove:
+                rate=(.20+.50*patch)*(1.-open_side)**2+.008
+            elif fn==small:
+                rate=(.55+.40*patch)*(1.-.89*open_side)
+            else:
+                rate=1.-(.36+.53*smooth(.6,4.,r))*open_side
+            ok&=thin.random(n)<rate
         s=s[ok];x=x[ok];r=r[ok];p=world(s,x,terrain=True)
-        for t,u,w,o in zip(s,x,r,p):fn(float(t),u,w,o,int(t//CHUNK))
+        dry=p[:,1]>sample(POOL_Y,s)+2.8
+        for t,u,w,o in zip(s[dry],x[dry],r[dry],p[dry]):fn(float(t),u,w,o,int(t//CHUNK))
     def tree(t,x,r,o,k):
         if ((-14<t<61 and x>0)or(1450<t<1590 and x>0)or (1783<t<1928 and x<0)or 2350<t<2449) and R.random()<.84:return
         if (526<t<606 or 677<t<847 or 1580<t<1763):return
-        typ=choice([0,0,0,1,1,1,1,1,2,3] if r<4 else [0,0,1,2,3,2,1,1]);sz=un(.63,1.25)
+        typ=choice([0,0,0,1,1,1,1,1,2,3] if r<4 else [0,0,1,2,3,2,1,1]);sz=un(.58,1.12)
         if typ==3 and r<1.67:typ=1
         lib.place('fir%d'%typ,k,o-Y*.21,yaw(un(0,6.28)),(sz,sz*un(.81,1.18),sz),tint(un(.65,1),un(.8,1.06),un(.87,1.16)))
     def grove(t,x,r,o,k):
@@ -120,7 +137,7 @@ def scatter(lib):
         if (1427<t<1608 and x>0) or (1750<t<1918 and x<0):return
         if sample(DITCH,t)>1 and r<13:return
         if (680<t<854 or 1580<t<1767) and r>53:o-=Y*2.36
-        h=un(.68,1.55);lib.place(choice(['far0','far1']),k,o-Y*un(.23,1.77),yaw(un(-.6,.6)),(h*1.36,h,h*1.36),tint(un(.64,1),un(.84,1.04),un(.87,1.18)),2,False)
+        h=un(.46,1.03);lib.place(choice(['far0','far1']),k,o-Y*un(.23,1.77),yaw(un(-.6,.6)),(h*1.36,h,h*1.36),tint(un(.64,1),un(.84,1.04),un(.87,1.18)),2,False)
     def small(t,x,r,o,k):
         f=choice([4,5,5,5,5]);sz=un(.28,.89)
         if (-10<t<84 and x>0)or(2358<t<2432)or(1450<t<1590 and x>0)or(1770<t<1900 and x<0):sz*=.27
@@ -153,16 +170,15 @@ def scatter(lib):
     else:
         fill(1.06,(.82,11.2),tree);fill(.51,(7.2,16.3),tree);fill(5.6,(15,68),grove,True);fill(1.26,(1.01,10.4),small);fill(1.56,(.62,8.7),cliff)
         fill(.28,(1.64,5.5),border);fill(4.35,(.02,5.2),ferns);fill(11.2,(-.55,1.44),blades);fill(9.6,(1.24,6.7),blades);fill(5.3,(-1.48,.96),debris)
-    # Screen the edge of the distant terrain with layered evergreens; plant the washed floor.
+    # Lower the saplings under the viaducts. Leave the far shore unobstructed.
     for a,b,sg,amp,st,ed in FORKS:
-        for i in range(0 if ZONE==3 else (730 if ZONE else 1750)):
+        for i in range(0 if ZONE==3 else (184 if ZONE else 430)):
             d=un(a-4,b+4);lx=un(-84,84);k=d//CHUNK;z=world(d,lx,terrain=True)
             if abs(lx)>47:
-                h=un(.64,1.47)
-                lib.place(choice(['far0','far1']),k,z-Y*2.71,yaw(un(-.95,.92)),(h*1.24,h,h*1.24),tint(un(.5,1),.9,.97),2,False)
+                continue
             elif abs(d-a-72+un(-4,4))<19 or i%3==0:
                 h=un(1.02,4.03);lib.place('stone2',k,z-Y*.82,yaw(un(-3,3)),(h,h*1.12,h),tint(un(.5,.87)),0,False)
-            elif a+4<d<b-4:
+            elif a+4<d<b-4 and z[1]>sample(POOL_Y,d)+2.8:
                 h=un(.37,.77);lib.place(choice(['far0','far1']),k,z-Y*1.66,yaw(un(-.65,.84)),(h*1.18,h,h*1.18),tint(un(.53,.92),.92,.95),2,False)
     for s,x,rad in ROCKS:
         lib.place('stone1',s//CHUNK,world(s,x,.11),frame(s)@yaw(un(-.32,.32)),(rad,rad*1.52,rad*.91),tint(.89,1.06,1))

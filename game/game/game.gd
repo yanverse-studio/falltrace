@@ -84,7 +84,7 @@ func _ready() -> void:
 	forest.build(profile.route)
 	course=forest.course
 	cam.near=.035
-	cam.far=470.
+	cam.far=1120.
 	cam.current=true
 	add_child(cam)
 	add_child(bike)

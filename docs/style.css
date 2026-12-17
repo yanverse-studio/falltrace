@@ -20,6 +20,6 @@ header,nav,.section-title,.links,.smallprint,footer{display:flex;align-items:cen
 #replay strong{font-size:15px}
 #replay video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .world:has(video.show) img{visibility:hidden}
-.world video{mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 68%,transparent 88%)}
-@media(min-width:741px){.world video{mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 65%,transparent 85%),linear-gradient(to right,transparent 16%,#000 42%);mask-composite:intersect}}
+.world :is(video,img){mask-image:linear-gradient(to bottom,transparent 7%,#000 20%,#000 68%,transparent 88%)}
+@media(min-width:741px){.world :is(video,img){mask-image:linear-gradient(to bottom,transparent 8%,#000 20%,#000 65%,transparent 85%),linear-gradient(to right,transparent 16%,#000 42%);mask-composite:intersect}}
 @media(max-width:740px){.film{gap:7px}#watch{font-size:12px;min-height:32px;padding:6px 9px}}

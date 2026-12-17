@@ -5,6 +5,7 @@ same station number; their true (shorter) metres per station drive the simulatio
 from geometry import *
 from tour import *
 from scipy.interpolate import PchipInterpolator
+from scipy.ndimage import gaussian_filter1d
 CHUNK=48;END=2400;START=-48;POST=END+96;STEP=.5
 S=np.arange(START,POST+.001,STEP);CPS=[0,480,960,1440,1920,2400]
 FORKS=[(692,836,-1,.94,60,74),(1600,1752,1,1.01,66,81)]
@@ -85,10 +86,49 @@ def frame(s,alternate=False):
 def ledge(s):
     return sum((side*gate(s,sa,sb,8.) for sa,sb,side in LEDGES),start=0.)
 
-def ground_y(s,x):
-    w=sample(WD,s);u=np.abs(x);r=np.maximum(0,u-w);out=smooth(0,1.65,r);edge=smooth(w*.54,w+.8,u);sway=np.sin(.119*s+x*.25)+np.sin(s*.16+1.31*x)*.38
+# A single, continuous sight line drives the slope, planted areas and outcrops.
+# Work in station space, not in scatter order: each bank can open independently
+# and all density transitions span several seconds of riding. Never edit pathmap.
+def aspect(s):
     side=np.sin(s*.016)*.29+.06
     side+=.49*gate(s,5,88,35)-.52*gate(s,486,650,50)+.43*gate(s,964,1185,42)-.35*gate(s,1228,1430,56)+.73*gate(s,1445,1585,25)-.64*gate(s,1765,1920,43)+.56*gate(s,2079,2120,55)
+    return side
+
+def exposure(side):
+    # The outer verge faces the line of approach to a turn. Long glades take
+    # precedence over short changes of heading in a series of switchbacks.
+    turn=sample(HD,S-26)-sample(HD,S+14)
+    valley=aspect(S)+.34*np.sin(S*.022+ROUND*1.72)+.34*turn
+    reveal=smooth(-.25,.28,side*valley)
+    col=np.zeros_like(S)
+    for s,h in RAMPS:
+        col=np.maximum(col,gate(S,s-4,s+44,32)*min(.96,.42+.34*h))
+    for a,b in BRIDGES:
+        col=np.maximum(col,gate(S,a-10,b+27,43))
+    # Keep some enclosed stretches, particularly on the woodcutters' trail.
+    grove=gate(S,227,268,45)+gate(S,410,451,39)+gate(S,966,1064,52)+gate(S,1357,1419,49)+gate(S,1940,1984,34)+gate(S,2123,2167,34)
+    view=np.maximum(reveal,col)*(.99-[.87,.49,.55,.56][ZONE]*grove)
+    for a,b,lip in LEDGES:
+        g=gate(S,a-7,b+19,44)
+        view=np.maximum(view,g) if side==lip else view*(1.-g)
+    view=np.maximum(view,smooth(2314.,2376.,S))
+    return gaussian_filter1d(view,7./STEP)
+
+WINDOWS=[exposure(-1),exposure(1)]
+def vista(s,x):
+    return np.where(np.asarray(x)<0.,sample(WINDOWS[0],s),sample(WINDOWS[1],s))
+
+# Shared shore elevations for the near terrain and the outer valley mesh.
+# A sequence of pools, separated by rocky steps. Nearly level water along
+# the long axis of each pool, even though the road descends quite rapidly.
+POOL_BASE=gaussian_filter1d(YY,48./STEP,mode='nearest')
+POOL_BASE=POOL_BASE-[31.,51.,33.,49.][ZONE]
+POOL_STEP=46.
+POOL_Y=POOL_BASE-np.sin(POOL_BASE*(TAU/POOL_STEP))*(POOL_STEP/TAU)
+
+def ground_y(s,x):
+    w=sample(WD,s);u=np.abs(x);r=np.maximum(0,u-w);edge=smooth(w*.54,w+.8,u);sway=np.sin(.119*s+x*.25)+np.sin(s*.16+1.31*x)*.38
+    side=aspect(s)
     shoulder=np.where(x*side>0,1,-1);sl=np.abs(side)**1.08; steep=(np.where(shoulder>0,-1.,1.)*sl+.082)*(.88+.28*np.sin(.049*s))
     dy=np.minimum(r,16)*steep+np.maximum(0,r-16)*steep*.6
     dy+=.082*(np.minimum(r,3))+np.sin(s*.094+x*.16)*np.minimum(r*.13,2.5)+(.21*np.sin(s*1.385+x*.23)+.33*np.cos(s*.635+x*.65)+sway*.54)*smooth(0,3.5,r)
@@ -101,9 +141,15 @@ def ground_y(s,x):
     mount=(u-39+6*np.sin(s*.084))*.46
     cliffs=4.1*np.sin(x*.069+s*.061)+1.9*np.cos(x*.105-s*.067)+1.8*np.sin(.283*s+.17*x)+.63*sway
     channel=smooth(13,21,np.abs(s-762+6*np.sin(x*.122)))*smooth(11,20,np.abs(s-1673+7*np.cos(x*.142)))
-    canyon=-22.5+np.maximum(0,mount)*1.12+cliffs-6.3*(1-channel)
+    canyon=-22.5+np.maximum(0,mount)*1.12+cliffs
+    canyon=mix(canyon,sample(POOL_Y,s)-sample(YY,s)-4.+cliffs*.52,1.-channel)
     under=mix(under,canyon,valley)
-    under-=np.maximum(u-65.,0)*.62*smooth(58,127,u)
+    # Round off the shoulder into a downslope. Keep the driveable surface,
+    # stakes, ramps, junctions and the first metre of verge at original grade.
+    view=vista(s,x)
+    apron=-np.maximum(r-1.4,0.)*(.59+.13*np.cos(.036*s+.028*x))
+    apron+=smooth(2.,29.,r)*(.60*cliffs+.57*sway)
+    under=mix(under,np.minimum(under,apron),smooth(.16,.95,view)*smooth(1.2,6.6,r))
     if ZONE:
         wall=ledge(s);fall=np.clip(wall*np.sign(x),0.,1.);solid=np.clip(-wall*np.sign(x),0.,1.)
         cut=r+.12*np.sin(s*1.7+x)+.085*sway
@@ -127,6 +173,12 @@ def ground_y(s,x):
             slope_end=sum((np.maximum(0.,np.sign(x)*side)*gate(s,sa,sb,75.) for sa,sb,side in LEDGES),start=0.)
             under-=np.clip(slope_end,0.,1.)*np.maximum(under+np.minimum(r*1.25,65.),0.)*smooth(7.,48.,r)
         under=mix(under,bluff,solid);under=mix(under,abyss,fall)
+    # Do not leave a wall at the end of a bridge or snow drift. Submerge
+    # the outer strip so it overlaps the basin without a visible cut edge.
+    shore=sample(POOL_Y,s)-sample(YY,s)
+    low=shore-11.+.58*cliffs
+    under=mix(under,np.minimum(under,apron),smooth(3.,16.,r)*smooth(.43,.96,view))
+    under=mix(under,low,smooth(49.+cliffs,114.,u))
     return sample(YY,s)+bank+curb+ripple*(1-sample(WOOD,s))+under-.15*sample(WOOD,s)
 
 def world(s,x=0,h=0,terrain=False,branch=False):
@@ -154,7 +206,21 @@ def terrain():
     color=np.stack([shade,cloud,smooth(2,18,sides),np.ones_like(a)],axis=-1)
     uv=np.stack([a,b],axis=-1);uv2=np.stack([width(b),sample(DITCH,b)],axis=-1)
     for chunk in range(-1,round(POST/CHUNK)):
-        start=chunk*CHUNK-START;i=slice(start,start+CHUNK+1);geom=Model();geom.add('ground',ps[i],grid_f(q,CHUNK),norms[i],uv[i],color[i].reshape(-1,4),uv2[i]);yield chunk,geom
+        start=chunk*CHUNK-START;i=slice(start,start+CHUNK+1);geom=Model();geom.add('ground',ps[i],grid_f(q,CHUNK),norms[i],uv[i],color[i].reshape(-1,4),uv2[i])
+        if chunk in (-1,POST//CHUNK-1):
+            # Taper both ends into the basin. Without a wooded screen a
+            # square cut behind the finish camp is visible from the last jump.
+            back=chunk==-1
+            end=0 if back else -1
+            d=np.arange(0.,186.,6.)[:,None]
+            land=np.tile(ps[end],(len(d),1,1))
+            land[:,:,2]+=d*(1. if back else -1.)
+            foot=POOL_Y[end]-17.+np.sin(x*.05+d*.07)*4.
+            land[:,:,1]=mix(land[:,:,1],foot,smooth(0.,165.+12.*np.sin(x*.061),d))
+            light=unit(np.cross(np.gradient(land,axis=1),np.gradient(land,axis=0)))
+            geom.add('foothill',land,grid_f(q,len(d)-1),-light if back else light,
+                     col=(.96,.36,.53,1.))
+        yield chunk,geom
 
 if __name__=='__main__':
     from PIL import Image,ImageDraw

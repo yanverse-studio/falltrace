@@ -62,7 +62,8 @@ func build(route:=0) -> void:
 	mats.reflect.emission_energy_multiplier=2.4
 	mats.massif=material('massif',{'base_map':'stone.jpg','noise_tex':'noise.png','zone':zone})
 	mats.glacier=material('massif',{'base_map':'stone.jpg','noise_tex':'noise.png','zone':zone,'ice':true})
-	mats.lake=material('water',{'noise_tex':'noise.png','lake':true})
+	mats.lake=material('water',{'noise_tex':'noise.png','lake':true,'zone':zone})
+	mats.foothill=material('foothill',{'base_map':'stone.jpg','noise_tex':'noise.png','zone':zone})
 	mats.cascade=material('cascade',{'noise_tex':'noise.png'})
 	for key in ['ground','wood','stone','bark','leaf','far','water']:
 		mats[key].set_shader_parameter('zone',zone)
@@ -78,6 +79,7 @@ func build(route:=0) -> void:
 		cars.append([car, Vector3(pos[0],pos[1],pos[2]), Vector3(dir[0],dir[1],dir[2]), cable[3],cable[4],cable[5],cable[0]])
 	wood.read_pack('trees'+suffix,mats,self)
 	sky_mat = material('sky',{"mountain":("summit.jpg" if zone==0 else "horizon%d.jpg"%zone),"sunlight":ray.normalized(),"zone":zone})
+	sky_mat.set_shader_parameter('offset',[0.,.069,-.027,.118,-.156,.192,-.241,.277][route%8])
 	var sky := Sky.new()
 	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	sky.sky_material = sky_mat
@@ -96,7 +98,7 @@ func build(route:=0) -> void:
 	env.adjustment_saturation = 1.05
 	env.fog_enabled = true
 	env.fog_sky_affect = .04
-	env.fog_light_color = Color(['c9dcdd','aecede','c3daee','feb576'][zone])
+	env.fog_light_color = Color(['a7cbd6','92bdde','adcfef','fbaa72'][zone])
 	env.fog_light_energy = .8
 	env.fog_sun_scatter = .25
 	env.fog_aerial_perspective = .13
@@ -133,9 +135,9 @@ func weather(amount: float) -> void:
 	wet = amount
 	sun.light_energy = lerpf([2.95,2.67,2.21,2.89][zone],.97,amount)
 	sun.light_color = terrain_sun.lerp(Color('d7e8ff'),amount)
-	env.fog_density = lerpf([.0098,.0047,.0067,.0063][zone],.0179 if zone!=0 else .0207,amount)
-	env.fog_light_energy = lerpf([.54,.68,.86,.78][zone],.69 if zone==2 else .47,amount)
-	env.fog_sun_scatter = lerpf(.215,.06,amount)
+	env.fog_density = lerpf([.00335,.00245,.00268,.0031][zone],.0125 if zone!=0 else .0152,amount)
+	env.fog_light_energy = lerpf([.52,.60,.75,.69][zone],.69 if zone==2 else .47,amount)
+	env.fog_sun_scatter = lerpf(.123,.045,amount)
 	sky_mat.set_shader_parameter('cloud',amount)
 	for tag in ['ground','bark','wood','stone','leaf','far','massif','glacier']:
 		mats[tag].set_shader_parameter('wet',amount)

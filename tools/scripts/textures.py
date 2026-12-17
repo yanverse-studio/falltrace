@@ -43,9 +43,7 @@ def maps():
             poly([(46,52),(35,36),(56,4),(77,8),(79,46)])
             poly([(39,94),(63,62),(81,66),(79,101),(49,119)])
     im=im.filter(ImageFilter.GaussianBlur(3));im.save(art/'treads.png')
-    # Panorama trim and atmospheric perspective. Only the mountain-side horizon is used.
-    im=Image.open(src/'alps_field.jpg').resize((6144,3072),Image.Resampling.LANCZOS)
-    im=im.crop((0,192,6144,1728));im.save(art/'summit.jpg',quality=94)
+    # All four sky panoramas are now baked by horizon.py.
 
 def inkfont(size,bold=False):return ImageFont.truetype(str(src/('BarlowCondensed-Bold.ttf' if bold else 'BarlowCondensed-BlackItalic.ttf')),size)
 def text(d,p,text,size,color,anchor='mm',bold=False):d.text(p,text,fill=color,font=inkfont(size,bold),anchor=anchor)

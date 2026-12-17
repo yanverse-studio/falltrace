@@ -86,8 +86,13 @@ func _place(world: Node3D, geo: GeometryInstance3D, segment: int, tier: int, sha
 	scene_groups[code].add_child(geo)
 
 func cull(sector: int, quality: int, open_air := false) -> void:
-	# Keep the previous patch around for sunlight from behind. Fog hides the remote join.
-	var ahead: Array = [[2,1,2,1],[3,2,3,1],[4,2,4,2]][quality]
+	# The high-detail verge stays local. Layer 4 is the bare trail; layer 5
+	# covers eight sections at a time and only contains low-cost far scenery.
+	var ahead: Array = [[3,1,4,1,9,23],[4,2,5,1,12,23],[5,2,6,2,15,23]][quality]
 	for key in scene_groups:
 		var dist: int = key.x - sector
-		scene_groups[key].visible = dist >= (-2 if open_air else -1) and dist <= int(ahead[key.y]) + (3 if open_air and key.y==0 else 0)
+		var behind := 2 if open_air else 1
+		if key.y == 4:behind=4
+		if key.y == 5:behind=23
+		var range_end := int(ahead[key.y]) + (3 if open_air and key.y==0 else 0)
+		scene_groups[key].visible = dist >= -behind and dist <= range_end

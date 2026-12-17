@@ -67,7 +67,8 @@ def deck(a,b,branch=False,excluded=None):
         for sg in [-1,1]:
             p=fn(j,w0*sg);p1=fn(d,w1*sg)
             if (j-a)%12==0:
-                o.box('wood',p-sg*B[:,0]*.32-Y*16.73,(.43,33.13,.43),gray(.62),B,.6);o.beam('wood',p-Y*.45,p-Y*7.76-sg*B[:,0]*(w0*1.72),.23,.22,gray(.64),tex=.66)
+                pier=79.13 if branch or b-a>120 else 33.13
+                o.box('wood',p-sg*B[:,0]*.32-Y*(pier*.5+.165),(.43,pier,.43),gray(.62),B,.6);o.beam('wood',p-Y*.45,p-Y*7.76-sg*B[:,0]*(w0*1.72),.23,.22,gray(.64),tex=.66)
             skip=False
             for s0,s1,dr,*_ in FORKS:
                 if branch and s0<=j<=s1 and (j<s0+20 or j>s1-19):skip=True
@@ -171,13 +172,13 @@ def camp():
             s=world(t,side*(width(t)+3.64));lib.place('tent'+str((i+side)%2+1),t//CHUNK,s,frame(t)@yaw(-side*1.48),un(.89,1.13))
 
 def compile_map():
-    for k,model in terrain():lib.add('hill%d'%k,model,k,0,False)
+    # Ground and the low-detail watershed have longer draw ranges than props.
+    for k,model in terrain():lib.add('hill%d'%k,model,k,4,False)
+    from backcountry import watershed
+    watershed(lib)
     for a,b in BRIDGES:deck(a,b)
     for t,h in RAMPS:takeoff(t,h)
     for a,b,sg,amp,l0,l1 in FORKS:
-        # Blue-grey mountain stream, glimpsed between the trestles.
-        ss=np.linspace(a+35,a+106,30);xx=np.linspace(-81,81,77);sx,st=np.meshgrid(xx,ss);pp=world(st,sx,terrain=True);pp[:,:,1]=sample(YY,st)-25.46+.12*np.sin(.62*sx+st*.36)
-        part(a+68).add('water',pp,grid_f(len(xx),len(ss)-1),None,np.dstack([sx/5.,st/5.]))
         deck(a+3,a+l0,True);deck(a+l1,b-3,True);approach(a,b,sg,amp,l0,l1)
     markers();camp()
     for i,d in enumerate([7,480,960,1440,1920,2400]):arch(d,'start' if i==0 else ('finish' if i==5 else 'split'),i)

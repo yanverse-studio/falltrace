@@ -8,13 +8,15 @@
 
 | 不用装引擎，选对应系统直接下载 | 包内启动文件 |
 | :--- | :--- |
-| [Windows · x64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.1/Falltrace-0.3.1-Windows-x64.zip) | 解压整个目录，打开 `Falltrace.exe` |
-| [macOS · Apple 芯片](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.1/Falltrace-0.3.1-macOS-arm64.zip) | 解压，打开 `Falltrace.app`，注意下方签名说明 |
-| [Linux · x86_64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.1/Falltrace-0.3.1-Linux-x64.zip) | 在解压目录运行 `chmod +x Falltrace.x86_64 && ./Falltrace.x86_64` |
+| [Windows · x64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.2/Falltrace-0.3.2-Windows-x64.zip) | 解压整个目录，打开 `Falltrace.exe` |
+| [macOS · Apple 芯片](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.2/Falltrace-0.3.2-macOS-arm64.zip) | 解压，打开 `Falltrace.app`，注意下方签名说明 |
+| [Linux · x86_64](https://github.com/yanverse-studio/falltrace/releases/download/v0.3.2/Falltrace-0.3.2-Linux-x64.zip) | 在解压目录运行 `chmod +x Falltrace.x86_64 && ./Falltrace.x86_64` |
 
-[发行说明与 SHA-256](https://github.com/yanverse-studio/falltrace/releases/latest) · [Godot 完整工程](https://github.com/yanverse-studio/falltrace/archive/refs/tags/v0.3.1.zip) · [MIT 许可](LICENSE)
+[发行说明与 SHA-256](https://github.com/yanverse-studio/falltrace/releases/latest) · [Godot 完整工程](https://github.com/yanverse-studio/falltrace/archive/refs/tags/v0.3.2.zip) · [MIT 许可](LICENSE)
 
-**0.3.1 是桌面试玩版。** 不需要账号或联网，不是手机安装包。Windows 和 Linux 请保留同目录的 `Falltrace.pck`。Mac 版为本地临时签名，未做 Apple 公证；Windows 版未做商业签名。若系统拦截，请不要关闭安全防护，改用下面的源码方式运行。开发和图形验证平台为 Apple Silicon；Windows、Linux 跨平台导出，已检查文件、载入关卡资源，未在目标系统实机测试。
+**0.3.2 是桌面试玩版。** 不需要账号或联网，不是手机安装包。Windows 和 Linux 请保留同目录的 `Falltrace.pck`。Mac 版为本地临时签名，未做 Apple 公证；Windows 版未做商业签名。若系统拦截，请不要关闭安全防护，改用下面的源码方式运行。开发和图形验证平台为 Apple Silicon；Windows、Linux 跨平台导出，已检查文件、载入关卡资源，未在目标系统实机测试。
+
+**想先看新风景？** 按 **T** 选「迷雾森林 → 雾脊林道」。出发后越过第一个分段门，约 530 米处骑上木桥，能看见两侧的湖湾和远山。再试「云海绝壁 → 断云天路」，第一个跳台落地时留意右侧的红白灯塔。**C** 可在起点切到晴天，**F** 全屏，**H** 开关仪表。
 
 ## 先玩一局
 
@@ -26,10 +28,10 @@
 
 | 赛区 | 建议第一条 | 骑行特点 |
 |:---|:---|:---|
-| 01 迷雾森林 | 雾脊林道 · 423 m 落差 | 过木棚、穿松林，湿木桥宜提前刹车。 |
-| 02 云海绝壁 | 断云天路 · 515 m 落差 | 沿海蚀崖和瀑布边的窄路下切。橙桩外没有护栏，坠落会损失时间和动能，随后自动上车。 |
-| 03 极昼雪岭 | 冰川隘口 · 429 m 落差 | 连续雪松、蓝冰拱、风雪与薄冰。雪地转向更滑，霜线的宽胎更稳。 |
-| 04 赤砂峡谷 | 落日石门 · 446 m 落差 | 穿过砂岩石门，外弯的浮砂会带走速度和抓地力。 |
+| 01 迷雾森林 | 雾脊林道 · 423 m 落差 | 松林与湖岸交替，出弯能看见山脚的木屋。湿木桥宜提前刹车。 |
+| 02 云海绝壁 | 断云天路 · 515 m 落差 | 沿瀑布和海蚀崖下切，远处有灯塔与帆船。橙桩外没有护栏，坠落会损失时间和动能，随后自动上车。 |
+| 03 极昼雪岭 | 冰川隘口 · 429 m 落差 | 穿过雪松林和蓝冰拱，俯瞰冰湖。雪地转向更滑，霜线的宽胎更稳。 |
+| 04 赤砂峡谷 | 落日石门 · 446 m 落差 | 远处的台地映着夕阳。穿过砂岩石门时注意外弯，浮砂会带走速度和抓地力。 |
 
 ### 赛区实录
 
@@ -43,7 +45,7 @@
 
 ## 跟车、超车与飞跃
 
-**0.3.1 传动与仪表**：六辆车的曲柄、脚踏和鞋底现在使用同一组转轴，前踩时从最高点向车头运动，在前侧下压，左右脚相差半圈。前后轮分别按各自轮速转动。松开 W 后车轮仍能滑行，踏频会逐渐降到零。青色短条显示有效踩踏力度，RPM 是曲柄每分钟转数，W 是游戏按模拟扭矩与角速度估算并平滑的踩踏功率，不包括下坡重力、电机助力和破风加速。它不是现实功率计的读数。
+**传动与仪表**：六辆车的曲柄、脚踏和鞋底使用同一组转轴，前踩时从最高点向车头运动，在前侧下压，左右脚相差半圈。前后轮分别按各自轮速转动。松开 W 后车轮仍能滑行，踏频会逐渐降到零。青色短条显示有效踩踏力度，RPM 是曲柄每分钟转数，W 是游戏按模拟扭矩与角速度估算并平滑的踩踏功率，不包括下坡重力、电机助力和破风加速。它不是现实功率计的读数。
 
 五名对手使用与你相同的 120 Hz 车辆动力学。会根据车速、路面和邻车选择走线、刹车、压坡、超车和分岔，不会靠传送追上玩家。骑手之间会避让和软接触；不是自由碰撞或多刚体模拟。左上角显示名次与距头名的距离。终点榜单按你冲线的一刻结算：已到终点的人显示用时，尚未冲线的人显示剩余米数。S / A / B / C 是独立的计时评定。
 
@@ -115,6 +117,7 @@ godot --headless --path game --export-release macOS "$PWD/build/Falltrace.app"
 ```sh
 python3 tools/scripts/build_tour.py          # 编译全部 32 条；可附 0–31 的编号仅重做指定路线
 python3 tools/scripts/rootshade.py           # 原雾脊林道的植被接触阴影
+python3 verification/scenery.py              # 检查远景、树量和原版比赛数据指纹
 python3 tools/scripts/bike.py                # 六辆车、手套、仪表、贴花
 python3 tools/scripts/peloton.py             # 头盔、骑行服、近景关节及低精度远景骑手
 python3 tools/scripts/weatherkit.py          # 事件、路牌、飞鸟和碎屑
@@ -122,7 +125,7 @@ python3 tools/scripts/score.py               # 原创音乐及基础声音
 python3 tools/scripts/motion.py              # 机械声、落石、风和涉水声
 ```
 
-`tools/scripts/tour.py` 中的分区表、固定种子和路线参数决定各条赛道。`ridge.py` 计算曲线、倾角、宽度与越界区间，`geography.py` 建模石门、冰拱、悬崖和瀑布。修改路线后请检查 `hazards.gd` 中相应的里程与计时数据。
+`tools/scripts/tour.py` 中的分区表、固定种子和路线参数决定各条赛道。`ridge.py` 计算曲线、倾角、宽度与越界区间。它的 `vista()` 让路外地形、`biome.py` 的树群和 `geography.py` 的岩柱在同一侧让出视野。`backcountry.py` 在更远处生成独立的三维湖岸、山脊和地标，`horizon.py` 烘焙最远处的全景。修改路线后请检查 `hazards.gd` 中相应的里程与计时数据。`verification/scenery.py` 用原版线路和赛事数据校验仅涉及美术的改动；若有意改变赛道设计，需重新评估测试基准。
 
 `tools/assets/polyhaven.json` 记录原始 CC0 图片的 URL 与 SHA-256。仅在需要重烘焙时运行 `python3 tools/fetch_originals.py --fetch`，之后运行 `tools/scripts/textures.py` 和 `horizon.py`。`branding.py` 重绘字标需本机拥有 Hiragino Sans GB；工程内已有成品，不分发系统字体。`glyphs.py` 可从 Noto Sans SC 原文件重做改名的中文子集。重建后重新导入，`importsettings.py` 可恢复纹理 mipmap 和循环标记。
 

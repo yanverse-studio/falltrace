@@ -23,7 +23,7 @@ function displayState(){
 }
 function updateMovie(){
   if(!atTop || !motion || replay.open){preview.pause();displayState();return;}
-  if(!preview.hasAttribute('src')) preview.src = `media/${selected}.mp4?v=031`;
+  if(!preview.hasAttribute('src')) preview.src = `media/${selected}.mp4?v=032`;
   preview.play().catch(displayState);
 }
 function select(index){
@@ -57,7 +57,7 @@ $('#watch').addEventListener('click',()=>{
   preview.pause();
   $('#replay-name').textContent=$('#name').textContent+'  /  实机预览';
   replay.showModal();
-  onboard.src=`media/${selected}.mp4?v=031`;
+  onboard.src=`media/${selected}.mp4?v=032`;
   onboard.play().catch(()=>{ /* Native controls are available for manual play. */ });
 });
 replay.addEventListener('close',()=>{

@@ -25,7 +25,8 @@ void fragment(){
     float r=length(metric);
     float edge=smoothstep(.21,.72,r);
     float peripheral=edge*(1.-smoothstep(.64,.94,uv.y));
-    float amount=blur_amount*clamp(velocity*.81+burst*.64,0.,1.3)*peripheral;
+    // Peaks barely move against the sky. Concentrate the rush at wheel height.
+    float amount=blur_amount*clamp(velocity*.81+burst*.64,0.,1.3)*peripheral*(.22+.78*smoothstep(.19,.55,uv.y));
     float drops=0.;
     if(rain>.015){
         vec2 rain_uv=vec2(uv.x*13.+uv.y*.53,(uv.y-.025*t)*7.35);
@@ -77,7 +78,7 @@ void fragment(){
             scatter+=smoothstep(.74,.98,texture(viewport_tex,clamp(w,.006,.992)).g);
         }
         float glow=clamp(1.05-distance(uv,sun_uv)*1.32,0.,1.);
-        col+=shaft*vec3(1.,.812,.516)*(.021*scatter+.052*glow*glow)*(1.-smoothstep(.49,.65,uv.y));
+        col+=shaft*vec3(1.,.812,.516)*(.012*scatter+.046*glow*glow)*(1.-smoothstep(.49,.65,uv.y));
     }
     float l=dot(col,vec3(.25,.65,.10));
     col=(col-vec3(.402,.41,.408))*vec3(1.046,1.074,1.061)+vec3(.395,.409,.412);
